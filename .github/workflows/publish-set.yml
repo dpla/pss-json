@@ -438,16 +438,18 @@ jobs:
 
           if [[ "$STATUS" != "Success" ]]; then
             # Only two failures are known to have left the index alone: the
-            # script stopping before its write (any exit code but 3), and the
-            # command never reaching the host. Everything else, including a
-            # run SSM cut off or one still unsettled, may have written.
+            # script stopping before its write (any exit code but 3), and SSM
+            # finding the host unreachable. Everything else may have written:
+            # a run SSM cut off, one still unsettled, and a delivery timeout
+            # too, which SSM also reports when a command ran but its final
+            # response never came back.
             CODE=$(jq -r '.ResponseCode' <<<"$INVOCATION")
-            # Compared without spaces: the API reference writes these values
-            # as "Delivery Timed Out", and the API returns "ExecutionTimedOut".
+            # Shown without spaces: the API reference writes these values as
+            # "Delivery Timed Out", and the API returns "ExecutionTimedOut".
             DETAILS=$(jq -r '.StatusDetails | gsub(" "; "")' <<<"$INVOCATION")
             echo "::error::Indexing ended with status $STATUS ($DETAILS): ${ERR:-no error output}"
             if [[ "$STATUS" == "Failed" && "$DETAILS" == "Failed" && "$CODE" != "3" ]] \
-               || [[ "$DETAILS" == "DeliveryTimedOut" || "$DETAILS" == "Undeliverable" ]]; then
+               || [[ "$DETAILS" == "Undeliverable" ]]; then
               HEADLINE=":x: \`$SLUG\` was **not** published ($DETAILS). The index was not changed."
             else
               HEADLINE=":warning: Could not confirm whether \`$SLUG\` was published ($DETAILS). The index may have changed. Run this workflow again with **dry_run** ticked: it reports whether the index matches the repository."
