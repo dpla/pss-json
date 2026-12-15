@@ -1,6 +1,6 @@
 name: Publish set
 
-# Publishes one primary source set to dp.la.
+# Publishes primary source sets to dp.la, or takes one off it.
 #
 # dp.la reads sets from an Elasticsearch index (alias dpla_pss) through the
 # DPLA API, at request time. Committing to this repo changes nothing on the
@@ -11,6 +11,18 @@ name: Publish set
 #   merge   run pss-merge.py and commit updated_<slug>.json if it changed
 #   index   put that committed document into the index, replacing the set's
 #           existing document or creating one for a new set
+#
+# It has three modes:
+#
+#   publish      one set, named by its slug. Creates the set's document if the
+#                index has none.
+#   publish-all  every set in the repository that the index already holds and
+#                that differs from it. It never adds a set: one that is in the
+#                repository but not in the index is either new and not yet
+#                published, or was unpublished on purpose, and this cannot
+#                tell which. Publish such a set by its slug.
+#   delete       unpublish one set: remove its document from the index. The
+#                set's files in this repository are not touched.
 #
 # The split into two jobs is a privilege boundary, not tidiness. `merge` runs
 # code from this repo (pss-merge.py) and holds no AWS credentials. `index`
@@ -23,17 +35,26 @@ name: Publish set
 #
 # OIDC credentials are restricted to main by the role trust policy.
 
-run-name: "Publish ${{ inputs.slug }}${{ inputs.dry_run && ' (dry run)' || '' }}"
+run-name: "${{ inputs.mode == 'publish-all' && 'Publish all sets' || format('{0} {1}', inputs.mode == 'delete' && 'Unpublish' || 'Publish', inputs.slug) }}${{ inputs.dry_run && ' (dry run)' || '' }}"
 
 on:
   workflow_dispatch:
     inputs:
       slug:
-        description: "Set to publish: its directory name under data/ (e.g. space-race)"
-        required: true
+        description: "The set: its directory name under data/ (e.g. space-race). Leave empty for publish-all"
+        required: false
         type: string
+      mode:
+        description: "publish: one set. publish-all: every set already in the index. delete: unpublish one set (its files stay in the repo)"
+        required: false
+        type: choice
+        options:
+          - publish
+          - publish-all
+          - delete
+        default: publish
       dry_run:
-        description: "Compare with the live index and report, without changing the index (the merged document is still committed)"
+        description: "Compare with the live index and report, without changing the index (merged documents are still committed)"
         required: false
         type: boolean
         default: false
@@ -42,7 +63,7 @@ on:
         required: false
         type: string
 
-# One publish at a time: two runs must not push to main, or write the same
+# One run at a time: two runs must not push to main, or write the same
 # document, at once. Runs wait their turn, and `queue: max` keeps all of them
 # waiting: the default holds only one pending run per group, so a third
 # request would cancel the second.
@@ -61,9 +82,9 @@ jobs:
     permissions:
       contents: write
     outputs:
-      commit: ${{ steps.commit.outputs.commit }}
-      sha256: ${{ steps.commit.outputs.sha256 }}
-      order: ${{ steps.commit.outputs.order }}
+      commit: ${{ steps.out.outputs.commit }}
+      sets: ${{ steps.out.outputs.sets }}
+      order: ${{ steps.out.outputs.order }}
     steps:
       - name: Enforce main branch
         run: |
@@ -72,14 +93,27 @@ jobs:
             exit 1
           fi
 
-      - name: Check the slug
+      - name: Check the mode and the slug
         env:
+          MODE: ${{ inputs.mode }}
           SLUG: ${{ inputs.slug }}
         run: |
-          if [[ ! "$SLUG" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-            echo "::error::Not a set slug: lowercase letters, digits and hyphens only."
-            exit 1
-          fi
+          case "$MODE" in
+            publish|delete)
+              if [[ ! "$SLUG" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+                echo "::error::Not a set slug: lowercase letters, digits and hyphens only."
+                exit 1
+              fi ;;
+            publish-all)
+              # A slug here most likely means the wrong mode was picked.
+              if [[ -n "$SLUG" ]]; then
+                echo "::error::publish-all publishes every set. Leave slug empty, or use the publish mode for one set."
+                exit 1
+              fi ;;
+            *)
+              echo "::error::Unknown mode: $MODE"
+              exit 1 ;;
+          esac
 
       # main as it is now, not as it was when this run was requested: a run
       # that waited behind another must build on the commit that one pushed,
@@ -90,86 +124,152 @@ jobs:
           # All of main's history, for the commit count that orders publishes.
           fetch-depth: 0
 
+      # Unpublishing takes nothing from the repository, so it has nothing to
+      # merge. It does not require the set to be here either: a set whose
+      # files were removed is exactly one that may still need unpublishing.
       - name: Merge
+        if: inputs.mode != 'delete'
         env:
+          MODE: ${{ inputs.mode }}
           SLUG: ${{ inputs.slug }}
         run: |
-          if [[ ! -f "data/$SLUG/set.json" ]]; then
+          if [[ "$MODE" == publish && ! -f "data/$SLUG/set.json" ]]; then
             echo "::error::No such set: data/$SLUG/set.json does not exist."
             exit 1
           fi
           # pss-merge.py rebuilds every set and prints each guide as it goes.
           python3 pss-merge.py data/ > /dev/null
 
-          MERGED="data/$SLUG/updated_$SLUG.json"
-          python3 - "$MERGED" "$SLUG" <<'PY'
-          import json, sys
-          path, slug = sys.argv[1:]
-          doc = json.load(open(path))
-          want = f"https://dp.la/primary-source-sets/sets/{slug}"
-          if doc.get("@id") != want:
-              sys.exit(f"::error::{path} has @id {doc.get('@id')!r}; expected {want!r}. "
-                       "The site finds a set by this value.")
-          parts = doc.get("hasPart", [])
-          kinds = [p.get("disambiguatingDescription") for p in parts]
-          print(f"{slug}: {kinds.count('source')} sources, "
-                f"{kinds.count('guide')} teaching guide(s), "
-                f"{sum(1 for p in parts if p.get('name') in ('Overview', 'Resources'))} prose blocks")
-          if kinds.count("source") == 0:
-              print("::warning::This set has no sources.")
-          if kinds.count("guide") == 0:
-              print("::warning::This set has no teaching guide.")
+          # Check each merged document to be published, and record its
+          # checksum for the index job.
+          python3 - "$MODE" "$SLUG" "$RUNNER_TEMP/sets.json" <<'PY'
+          import hashlib, json, os, sys
+          mode, slug, out = sys.argv[1:]
+          slugs = [slug] if mode == "publish" else sorted(
+              d for d in os.listdir("data") if os.path.isfile(f"data/{d}/set.json"))
+          sets, errors = {}, []
+          for slug in slugs:
+              path = f"data/{slug}/updated_{slug}.json"
+              try:
+                  raw = open(path, "rb").read()
+              except FileNotFoundError:
+                  errors.append(f"{path} does not exist after merging.")
+                  continue
+              doc = json.loads(raw)
+              want = f"https://dp.la/primary-source-sets/sets/{slug}"
+              if doc.get("@id") != want:
+                  errors.append(f"{path} has @id {doc.get('@id')!r}; expected {want!r}. "
+                                "The site finds a set by this value.")
+                  continue
+              sets[slug] = hashlib.sha256(raw).hexdigest()
+              parts = doc.get("hasPart", [])
+              kinds = [p.get("disambiguatingDescription") for p in parts]
+              if mode == "publish":
+                  print(f"{slug}: {kinds.count('source')} sources, "
+                        f"{kinds.count('guide')} teaching guide(s), "
+                        f"{sum(1 for p in parts if p.get('name') in ('Overview', 'Resources'))} prose blocks")
+              if kinds.count("source") == 0:
+                  print(f"::warning::{slug} has no sources.")
+              if kinds.count("guide") == 0:
+                  print(f"::warning::{slug} has no teaching guide.")
+          if errors or not sets:
+              sys.exit("\n".join(f"::error::{e}" for e in errors) or "::error::No sets found under data/.")
+          with open(out, "w") as f:
+              json.dump(sets, f, sort_keys=True, separators=(",", ":"))
+          if mode != "publish":
+              print(f"{len(sets)} sets merged and checked.")
           PY
 
-      - name: Commit the merged document
-        id: commit
+      - name: Commit the merged documents
+        if: inputs.mode != 'delete'
         env:
+          MODE: ${{ inputs.mode }}
           SLUG: ${{ inputs.slug }}
         run: |
-          MERGED="data/$SLUG/updated_$SLUG.json"
-          git add -- "$MERGED"
-          if git diff --cached --quiet; then
-            echo "$MERGED already matches its sources; nothing to commit."
+          if [[ "$MODE" == publish ]]; then
+            git add -- "data/$SLUG/updated_$SLUG.json"
+            MESSAGE="$SLUG: regenerate merged document for publishing"
+          else
+            git add -- ':(glob)data/*/updated_*.json'
+            MESSAGE="Regenerate merged documents for publishing"
+          fi
+          CHANGED=$(git diff --cached --name-only)
+          if [[ -z "$CHANGED" ]]; then
+            echo "The merged documents already match their sources; nothing to commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit --quiet -m "$SLUG: regenerate merged document for publishing"
+            git commit --quiet -m "$MESSAGE"
             git push --quiet origin HEAD:main
-            echo "Committed $MERGED."
+            echo "Committed:"
+            echo "$CHANGED"
           fi
 
-          # Other sets whose merged document is out of date have source edits
-          # nobody has asked to publish. Say so; do not publish them. This only
-          # sees a stale merge: a set that was merged and committed but never
-          # indexed is not listed. A dry run is what compares a set with the index.
           COMMIT=$(git rev-parse HEAD)
-          OTHERS=$(git status --porcelain -- data | awk '{print $2}' | sed -E 's|^data/([^/]+)/.*|\1|' | sort -u)
           {
             echo "### Merge"
-            echo "Publishing \`$SLUG\` at \`${COMMIT:0:7}\`."
-            if [[ -n "$OTHERS" ]]; then
-              echo
-              echo "These sets have source edits newer than their merged document (not touched by this run):"
-              echo
-              echo "$OTHERS" | sed 's/^/- `/; s/$/`/'
+            if [[ "$MODE" == publish ]]; then
+              echo "Publishing \`$SLUG\` at \`${COMMIT:0:7}\`."
+              # Other sets whose merged document is out of date have source
+              # edits nobody has asked to publish. Say so; do not publish them.
+              # This only sees a stale merge: a set that was merged and
+              # committed but never indexed is not listed. A dry run is what
+              # compares a set with the index.
+              OTHERS=$(git status --porcelain -- data | awk '{print $2}' | sed -E 's|^data/([^/]+)/.*|- `\1`|' | sort -u)
+              if [[ -n "$OTHERS" ]]; then
+                echo
+                echo "These sets have source edits newer than their merged document (not touched by this run):"
+                echo
+                echo "$OTHERS"
+              fi
+            else
+              echo "Publishing all sets at \`${COMMIT:0:7}\`."
+              if [[ -n "$CHANGED" ]]; then
+                echo
+                echo "Merged documents regenerated and committed by this run:"
+                echo
+                echo "$CHANGED" | sed -E 's|^data/([^/]+)/.*|- `\1`|'
+              fi
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Note what is being unpublished
+        if: inputs.mode == 'delete'
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          # No document is fetched for a delete, so there is no checksum.
+          jq -cn --arg slug "$SLUG" '{($slug): ""}' > "$RUNNER_TEMP/sets.json"
+          {
+            echo "### Merge"
+            echo "Unpublishing \`$SLUG\`. Nothing in this repository is changed."
+            if [[ -f "data/$SLUG/set.json" ]]; then
+              echo
+              echo "The set's files are still in the repository. publish-all will not put it back on dp.la; publishing it by its slug will."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record what the index job acts on
+        id: out
+        run: |
+          COMMIT=$(git rev-parse HEAD)
           echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
-          echo "sha256=$(sha256sum "$MERGED" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          # How many commits main holds at the one being published. Merge jobs
+          # Each set to act on, with the checksum of its merged document.
+          echo "sets=$(cat "$RUNNER_TEMP/sets.json")" >> "$GITHUB_OUTPUT"
+          # How many commits main holds at the one being acted on. Merge jobs
           # run one at a time, each from main as it then is, so a later run can
-          # never get a smaller number, and two runs get the same number only
-          # for the same commit, which is the same document. The index job uses
-          # it to refuse a stale write. A runner's clock would not do: clocks
-          # on different runners are not guaranteed to agree.
+          # never get a smaller number, and two publishes get the same number
+          # only for the same commit, which is the same document. The index job
+          # uses it to refuse a stale write. A runner's clock would not do:
+          # clocks on different runners are not guaranteed to agree.
           echo "order=$(git rev-list --count HEAD)" >> "$GITHUB_OUTPUT"
 
   index:
     name: Index
     needs: merge
     runs-on: ubuntu-22.04
-    timeout-minutes: 10
+    # Long enough for publish-all's command to run its full time on the host.
+    timeout-minutes: 30
     permissions:
       id-token: write
     steps:
@@ -179,38 +279,50 @@ jobs:
           role-to-assume: arn:aws:iam::283408157088:role/github-actions-pss-json
           aws-region: us-east-1
 
-      - name: Index the set
+      - name: Change the index
         id: index
         env:
           BRIDGE_INSTANCE_ID: ${{ secrets.PSS_BRIDGE_INSTANCE_ID }}
           ES_URL: ${{ secrets.PSS_ES_URL }}
+          MODE: ${{ inputs.mode }}
           SLUG: ${{ inputs.slug }}
           DRY_RUN: ${{ inputs.dry_run }}
           REQUESTER: ${{ inputs.requester }}
           COMMIT: ${{ needs.merge.outputs.commit }}
-          SHA256: ${{ needs.merge.outputs.sha256 }}
+          SETS: ${{ needs.merge.outputs.sets }}
           ORDER: ${{ needs.merge.outputs.order }}
           # Runs on the bridge host, which can reach Elasticsearch. Standard
           # library only, and nothing newer than Python 3.6.
           REMOTE_SCRIPT: |
-            import hashlib, json, os, sys, urllib.error, urllib.request
+            import base64, hashlib, json, os, sys, urllib.error, urllib.request
 
-            es, repo, slug, commit, sha256, dry_run, order = sys.argv[1:8]
+            es, repo, mode, commit, dry_run, order, sets = sys.argv[1:8]
             dry_run = dry_run == "true"
             order = int(order)
+            # Each set to act on, with the checksum of its merged document
+            # (empty for a delete, which fetches nothing).
+            sets = json.loads(base64.b64decode(sets).decode())
             STATE = os.environ.get("PSS_PUBLISH_STATE", "/run/pss-publish.state")
             ALIAS = "dpla_pss"
-            SET_ID = "https://dp.la/primary-source-sets/sets/" + slug
+            ID_PREFIX = "https://dp.la/primary-source-sets/sets/"
+            DONE = {"update": "updated", "create": "created", "delete": "deleted"}
+            # What happened to each set. Printed at the end, grouped by outcome.
+            results = {}
 
             class HttpFailure(SystemExit):
                 def __init__(self, message, status):
                     SystemExit.__init__(self, message)
                     self.status = status
 
+            def written():
+                return sorted(s for s in results if results[s] in DONE.values())
+
             def unconfirmed(message):
                 # Exit 3: the index may have changed. The workflow reports
                 # that differently from a failure that wrote nothing.
                 sys.stderr.write(str(message) + "\n")
+                if written():
+                    sys.stderr.write("Changed in the index by this run: %s\n" % ", ".join(written()))
                 sys.exit(3)
 
             def call(method, url, body=None):
@@ -227,32 +339,57 @@ jobs:
             def es_json(method, path, body=None):
                 return json.loads(call(method, es + path, body))
 
-            # The document, exactly as committed.
-            raw = call("GET", "https://raw.githubusercontent.com/%s/%s/data/%s/updated_%s.json"
-                              % (repo, commit, slug, slug))
-            got = hashlib.sha256(raw).hexdigest()
-            if got != sha256:
-                sys.exit("Checksum mismatch: fetched %s, the merge job produced %s." % (got, sha256))
-            doc = json.loads(raw)
-            if doc.get("@id") != SET_ID:
-                sys.exit("Document @id is %r, expected %r." % (doc.get("@id"), SET_ID))
+            def finish(count):
+                grouped = {}
+                for slug in sorted(results):
+                    grouped.setdefault(results[slug], []).append(slug)
+                print(json.dumps({"index": index, "sets": count, "results": grouped}, sort_keys=True))
+                sys.exit(0)
+
+            # Every document, exactly as committed, before anything is written:
+            # one that cannot be fetched or does not check out stops the run
+            # with the index untouched.
+            raws, docs = {}, {}
+            if mode != "delete":
+                for slug in sorted(sets):
+                    raw = call("GET", "https://raw.githubusercontent.com/%s/%s/data/%s/updated_%s.json"
+                                      % (repo, commit, slug, slug))
+                    got = hashlib.sha256(raw).hexdigest()
+                    if got != sets[slug]:
+                        sys.exit("Checksum mismatch for %s: fetched %s, the merge job produced %s."
+                                 % (slug, got, sets[slug]))
+                    doc = json.loads(raw)
+                    if doc.get("@id") != ID_PREFIX + slug:
+                        sys.exit("Document @id is %r, expected %r." % (doc.get("@id"), ID_PREFIX + slug))
+                    raws[slug], docs[slug] = raw, doc
 
             # The lock this runs under keeps two commands from overlapping, but
             # not from arriving out of order: a command from a cancelled job can
             # be delivered after a later publish of the same set has finished,
-            # and would put the older document back. Each publish records its
-            # place in the order here before it looks at the index, and one that
-            # finds a later publish already recorded stops.
+            # and would put the older document back. Each run records its place
+            # in the order here, for every set it acts on, before it looks at
+            # the index, and one that finds a later run already recorded stops.
+            # publish-all only leaves that set out: the later run has dealt
+            # with it. A delete and a publish made at the same commit have the
+            # same place, so this does not order those two: the one delivered
+            # last wins.
             if not dry_run:
                 try:
                     with open(STATE) as f:
                         state = json.load(f)
                 except (IOError, ValueError):
                     state = {}
-                if state.get(slug, 0) > order:
-                    sys.exit("A later publish of %s has already run on this host, so this one is "
-                             "out of date and was not applied." % slug)
-                state[slug] = order
+                if not isinstance(state, dict):
+                    state = {}
+                stale = sorted(s for s in sets if state.get(s, 0) > order)
+                if stale and mode != "publish-all":
+                    sys.exit("A later run for %s has already been applied on this host, so this one is "
+                             "out of date and was not applied." % stale[0])
+                for slug in sets:
+                    if slug in stale:
+                        results[slug] = "stale"
+                    else:
+                        state[slug] = order
                 with open(STATE + ".tmp", "w") as f:
                     json.dump(state, f)
                 os.rename(STATE + ".tmp", STATE)
@@ -264,7 +401,7 @@ jobs:
                          % (ALIAS, len(indices), ", ".join(sorted(indices))))
             index = indices[0]
 
-            # Find this set's document by reading every @id and comparing here.
+            # Find each set's document by reading every @id and comparing here.
             # A term query would depend on how @id happens to be mapped, and a
             # query that silently matches nothing would have this create a
             # duplicate, so "not found" has to be a positive finding.
@@ -280,23 +417,53 @@ jobs:
             hits = found["hits"]["hits"]
             if found.get("timed_out") or shards.get("failed", 0) or not exact or len(hits) != total:
                 sys.exit("Could not read every set from %s (timed_out=%s, shards failed=%s, "
-                         "read %d of %d); refusing to guess whether %s exists."
-                         % (index, found.get("timed_out"), shards.get("failed"), len(hits), total, slug))
-            matches = [h["_id"] for h in hits if h.get("_source", {}).get("@id") == SET_ID]
-            if len(matches) > 1:
-                sys.exit("%d documents in %s have @id %s (%s). Remove the duplicates by hand first."
-                         % (len(matches), index, SET_ID, ", ".join(matches)))
-            doc_id = matches[0] if matches else None
+                         "read %d of %d); refusing to guess which sets exist."
+                         % (index, found.get("timed_out"), shards.get("failed"), len(hits), total))
+            live_ids = {}
+            for h in hits:
+                live_ids.setdefault(h.get("_source", {}).get("@id"), []).append(h["_id"])
 
-            if doc_id:
-                live = es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"]
-                if live == doc:
-                    print(json.dumps({"result": "in_sync", "index": index, "id": doc_id, "sets": total}))
-                    sys.exit(0)
-            action = "update" if doc_id else "create"
-            if dry_run:
-                print(json.dumps({"result": "would_" + action, "index": index, "id": doc_id, "sets": total}))
-                sys.exit(0)
+            # Decide what each set needs, reading and comparing only.
+            plan = []
+            for slug in sorted(sets):
+                if slug in results:
+                    continue
+                matches = live_ids.get(ID_PREFIX + slug, [])
+                if len(matches) > 1:
+                    sys.exit("%d documents in %s have @id %s (%s). Remove the duplicates by hand first."
+                             % (len(matches), index, ID_PREFIX + slug, ", ".join(matches)))
+                doc_id = matches[0] if matches else None
+                if mode == "delete":
+                    if doc_id:
+                        plan.append((slug, "delete", doc_id))
+                    else:
+                        results[slug] = "absent"
+                elif not doc_id:
+                    # publish-all never adds a set: this one is either new and
+                    # not yet published, or was unpublished on purpose.
+                    if mode == "publish-all":
+                        results[slug] = "unpublished"
+                    else:
+                        plan.append((slug, "create", None))
+                elif es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"] == docs[slug]:
+                    results[slug] = "in_sync"
+                    # Nothing more is done with it; publish-all holds every
+                    # set's document otherwise.
+                    del raws[slug], docs[slug]
+                else:
+                    plan.append((slug, "update", doc_id))
+            if mode == "publish-all":
+                # Sets the index holds that the repository does not. Reported,
+                # never removed: unpublishing is the delete mode's job.
+                for set_id in live_ids:
+                    slug = set_id[len(ID_PREFIX):] if str(set_id).startswith(ID_PREFIX) else str(set_id)
+                    if slug not in sets:
+                        results[slug] = "not_in_repo"
+
+            if dry_run or not plan:
+                for slug, action, doc_id in plan:
+                    results[slug] = "would_" + action
+                finish(total)
 
             # Elasticsearch 7.3 sets this block on every index when a disk
             # passes the flood-stage watermark, and never lifts it. Clearing it
@@ -307,42 +474,88 @@ jobs:
                     sys.exit("%s is write-blocked (%s). Check disk space with _cat/allocation, "
                              "then clear the block by hand and run this again." % (index, key))
 
-            expected = "updated" if doc_id else "created"
-            try:
-                if doc_id:
-                    written = es_json("PUT", "/%s/_doc/%s?refresh=true" % (index, doc_id), raw)
-                else:
-                    written = es_json("POST", "/%s/_doc?refresh=true" % index, raw)
-            except HttpFailure as e:
-                # A 4xx is Elasticsearch refusing the write: nothing changed.
-                # A 5xx can follow a write that partly happened.
-                if e.status < 500:
-                    raise
-                unconfirmed(e.code)
-            except Exception as e:
-                # A timeout or a dropped connection: the request may have landed.
-                unconfirmed("The write request did not complete: %r" % (e,))
+            def exists(doc_id):
+                try:
+                    es_json("GET", "/%s/_doc/%s" % (index, doc_id))
+                    return True
+                except HttpFailure as e:
+                    if e.status != 404:
+                        raise
+                    return False
 
-            # The index has changed. Anything that goes wrong from here is a
-            # failure to confirm the write, not a failure to make it.
+            for slug, action, doc_id in plan:
+                try:
+                    if action == "update":
+                        answer = es_json("PUT", "/%s/_doc/%s?refresh=true" % (index, doc_id), raws[slug])
+                    elif action == "create":
+                        answer = es_json("POST", "/%s/_doc?refresh=true" % index, raws[slug])
+                    else:
+                        answer = es_json("DELETE", "/%s/_doc/%s?refresh=true" % (index, doc_id))
+                except HttpFailure as e:
+                    # A 4xx is Elasticsearch refusing the request: this set was
+                    # not changed, and if no earlier one was, nothing was. A 5xx
+                    # can follow a write that partly happened.
+                    if e.status < 500 and not written():
+                        raise
+                    unconfirmed(e.code)
+                except Exception as e:
+                    # A timeout or a dropped connection: the request may have landed.
+                    unconfirmed("The request for %s did not complete: %r" % (slug, e))
+                results[slug] = DONE[action]
+
+                # The index has changed. Anything that goes wrong from here is a
+                # failure to confirm the change, not a failure to make it.
+                try:
+                    if answer.get("result") != DONE[action] or answer.get("_shards", {}).get("failed", 0):
+                        sys.exit("Unexpected response for %s: %s" % (slug, json.dumps(answer)))
+                    # Read it back.
+                    doc_id = answer["_id"]
+                    if action == "delete":
+                        if exists(doc_id):
+                            sys.exit("Deleted %s/%s but it is still there." % (index, doc_id))
+                    elif es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"] != docs[slug]:
+                        sys.exit("Wrote %s/%s but it does not read back as the committed document." % (index, doc_id))
+                except SystemExit as e:
+                    unconfirmed(e.code)
+                except Exception as e:
+                    unconfirmed("Could not check the change to %s: %r" % (slug, e))
+
+            # And count: one more set for each create, one fewer for each delete.
+            actions = [action for slug, action, doc_id in plan]
+            want = total + actions.count("create") - actions.count("delete")
             try:
-                if written.get("result") != expected or written.get("_shards", {}).get("failed", 0):
-                    sys.exit("Unexpected response to the write: %s" % json.dumps(written))
-                # Read it back, and count: one more set for a create, the same for an update.
-                doc_id = written["_id"]
-                if es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"] != doc:
-                    sys.exit("Wrote %s/%s but it does not read back as the committed document." % (index, doc_id))
                 count = es_json("GET", "/%s/_count" % index)["count"]
-                want = total + (0 if expected == "updated" else 1)
-                if count != want:
-                    sys.exit("%s now holds %d sets; expected %d." % (index, count, want))
-            except SystemExit as e:
-                unconfirmed(e.code)
-            except Exception as e:
-                unconfirmed("Could not check the write: %r" % (e,))
-            print(json.dumps({"result": expected, "index": index, "id": doc_id, "sets": count}))
+            except (SystemExit, Exception) as e:
+                unconfirmed("Could not count the sets: %r" % (e,))
+            if count != want:
+                unconfirmed("%s now holds %d sets; expected %d." % (index, count, want))
+            finish(count)
         run: |
           set -euo pipefail
+
+          # How each mode words its outcomes, and how long its command may run
+          # on the host: publish-all fetches and compares every set.
+          case "$MODE" in
+            publish)
+              NOT="\`$SLUG\` was **not** published"
+              UNSURE="Could not confirm whether \`$SLUG\` was published"
+              CHECK="it reports whether the index matches the repository"
+              COMMENT="Publish PSS set $SLUG"; EXEC_SECONDS=300 ;;
+            publish-all)
+              NOT="**No** set was published"
+              UNSURE="Could not confirm which sets were published"
+              CHECK="it reports which sets differ from the index"
+              COMMENT="Publish all PSS sets"; EXEC_SECONDS=1200 ;;
+            delete)
+              NOT="\`$SLUG\` was **not** unpublished"
+              UNSURE="Could not confirm whether \`$SLUG\` was unpublished"
+              CHECK="it reports whether the set is still in the index"
+              COMMENT="Unpublish PSS set $SLUG"; EXEC_SECONDS=300 ;;
+            *)
+              echo "::error::Unknown mode: $MODE"
+              exit 1 ;;
+          esac
+          AGAIN="Run this workflow again in the same mode with **dry_run** ticked: $CHECK."
 
           # Whatever way this step fails, the summary must say whether the
           # index could have changed. Once the command has been sent, only a
@@ -357,14 +570,14 @@ jobs:
             local rc=$?
             [[ $rc -eq 0 || "$REPORTED" == true ]] && return
             if [[ "$DISPATCHED" == true ]]; then
-              report ":warning: Could not confirm whether \`$SLUG\` was published: this step failed after the command was sent. The index may have changed. Run this workflow again with **dry_run** ticked: it reports whether the index matches the repository."
+              report ":warning: $UNSURE: this step failed after the command was sent. The index may have changed. $AGAIN"
             else
-              report ":x: \`$SLUG\` was **not** published: this step failed before anything was sent to the host. The index was not changed."
+              report ":x: $NOT: this step failed before anything was sent to the host. The index was not changed."
             fi
           }
           trap on_exit EXIT
 
-          for name in BRIDGE_INSTANCE_ID ES_URL COMMIT SHA256 ORDER; do
+          for name in BRIDGE_INSTANCE_ID ES_URL COMMIT SETS ORDER; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::$name is empty. Check the repository secrets and the merge job's outputs."
               exit 1
@@ -373,28 +586,30 @@ jobs:
 
           # The concurrency group keeps runs of this workflow apart, but not a
           # command left running on the host by a job someone cancelled. The
-          # lock does: a later publish waits for the earlier command to finish,
+          # lock does: a later run waits for the earlier command to finish,
           # so the later one always writes last, and two cannot both decide a
           # new set needs creating. If the lock cannot be had in time flock
-          # exits 1 without running the script, which reads as "not published".
+          # exits 1 without running the script, which reads as "not changed".
           # The script itself refuses a write that arrives after a later one.
           #
-          # The script travels base64-encoded so that no quoting layer between
-          # here and the host's shell can alter it. Every argument is either
-          # checked above (the slug), produced by the merge job, or a secret;
-          # jq's @sh quotes them all regardless.
+          # The script and the list of sets travel base64-encoded so that no
+          # quoting layer between here and the host's shell can alter them.
+          # Every other argument is either one of three fixed modes, produced
+          # by the merge job, or a secret; jq's @sh quotes them all regardless.
           PARAMS=$(jq -n \
             --arg script "$(printf '%s' "$REMOTE_SCRIPT" | base64 -w0)" \
-            --arg es "$ES_URL" --arg repo "$GITHUB_REPOSITORY" --arg slug "$SLUG" \
-            --arg commit "$COMMIT" --arg sha256 "$SHA256" --arg dry "$DRY_RUN" --arg order "$ORDER" \
+            --arg sets "$(printf '%s' "$SETS" | base64 -w0)" \
+            --arg es "$ES_URL" --arg repo "$GITHUB_REPOSITORY" --arg mode "$MODE" \
+            --arg commit "$COMMIT" --arg dry "$DRY_RUN" --arg order "$ORDER" \
+            --arg exec "$EXEC_SECONDS" \
             '{commands: [
                "set -eu",
                "f=$(mktemp /tmp/pss-publish.XXXXXX)",
                "trap \"rm -f $f\" EXIT",
                ("echo " + ($script | @sh) + " | base64 -d > $f"),
-               ("flock -w 200 /run/pss-publish.lock python3 $f " + ([$es, $repo, $slug, $commit, $sha256, $dry, $order] | @sh))
+               ("flock -w 200 /run/pss-publish.lock python3 $f " + ([$es, $repo, $mode, $commit, $dry, $order, $sets] | @sh))
              ],
-             executionTimeout: ["300"]}')
+             executionTimeout: [$exec]}')
 
           # From here the command may be running: a send whose answer never
           # arrives can still have been accepted. Only an exit code that means
@@ -408,7 +623,7 @@ jobs:
           CMD_ID=$(aws ssm send-command \
               --instance-ids "$BRIDGE_INSTANCE_ID" \
               --document-name AWS-RunShellScript \
-              --comment "Publish PSS set $SLUG" \
+              --comment "$COMMENT" \
               --timeout-seconds 60 \
               --parameters "$PARAMS" \
               --query 'Command.CommandId' --output text) || SEND_RC=$?
@@ -421,12 +636,11 @@ jobs:
 
           # SSM enforces two limits on the command: 60 seconds to reach the
           # host (--timeout-seconds; the default is an hour, during which an
-          # undelivered command could still start) and five minutes to run
-          # (executionTimeout; the script's own HTTP timeouts add up to under
-          # three). This wait is bounded by the clock and outlasts both, so it
-          # ends on a status SSM has settled, not on a command that may yet
-          # start or write.
-          DEADLINE=$(( $(date +%s) + 60 + 300 + 60 ))
+          # undelivered command could still start) and EXEC_SECONDS to run
+          # (executionTimeout). This wait is bounded by the clock and outlasts
+          # both, so it ends on a status SSM has settled, not on a command
+          # that may yet start or write.
+          DEADLINE=$(( $(date +%s) + 60 + EXEC_SECONDS + 60 ))
           while :; do
             sleep 3
             # The invocation is not readable for the first second or two.
@@ -453,46 +667,76 @@ jobs:
 
           if [[ "$STATUS" != "Success" ]]; then
             # Only two failures are known to have left the index alone: the
-            # script stopping before its write (any exit code but 3), and SSM
-            # finding the host unreachable. Everything else may have written:
-            # a run SSM cut off, one still unsettled, and a delivery timeout
-            # too, which SSM also reports when a command ran but its final
-            # response never came back.
+            # script stopping before its first write (any exit code but 3),
+            # and SSM finding the host unreachable. Everything else may have
+            # written: a run SSM cut off, one still unsettled, and a delivery
+            # timeout too, which SSM also reports when a command ran but its
+            # final response never came back.
             CODE=$(jq -r '.ResponseCode' <<<"$INVOCATION")
             # Shown without spaces: the API reference writes these values as
             # "Delivery Timed Out", and the API returns "ExecutionTimedOut".
             DETAILS=$(jq -r '.StatusDetails | gsub(" "; "")' <<<"$INVOCATION")
-            echo "::error::Indexing ended with status $STATUS ($DETAILS): ${ERR:-no error output}"
+            echo "::error::The command ended with status $STATUS ($DETAILS): ${ERR:-no error output}"
             if [[ "$STATUS" == "Failed" && "$DETAILS" == "Failed" && "$CODE" != "3" ]] \
                || [[ "$DETAILS" == "Undeliverable" ]]; then
-              HEADLINE=":x: \`$SLUG\` was **not** published ($DETAILS). The index was not changed."
+              HEADLINE=":x: $NOT ($DETAILS). The index was not changed."
             else
-              HEADLINE=":warning: Could not confirm whether \`$SLUG\` was published ($DETAILS). The index may have changed. Run this workflow again with **dry_run** ticked: it reports whether the index matches the repository."
+              HEADLINE=":warning: $UNSURE ($DETAILS). The index may have changed. $AGAIN"
             fi
             report "$HEADLINE" "" '```' "${ERR:-no error output}" '```'
             exit 1
           fi
 
-          read -r RESULT INDEX SETS < <(jq -r '"\(.result) \(.index) \(.sets)"' <<<"$OUT")
-          URL="https://dp.la/primary-source-sets/$SLUG"
-          case "$RESULT" in
-            updated)      LINE=":white_check_mark: \`$SLUG\` is published: its document in \`$INDEX\` was replaced. [$URL]($URL)" ;;
-            created)      LINE=":white_check_mark: \`$SLUG\` is published as a new set; \`$INDEX\` now holds $SETS. [$URL]($URL)" ;;
-            in_sync)      LINE="\`$SLUG\` was already published: \`$INDEX\` matches the repository. Nothing was written." ;;
-            would_update) LINE="Dry run: \`$SLUG\` differs from \`$INDEX\`. Publishing would replace its document." ;;
-            would_create) LINE="Dry run: \`$SLUG\` is not in \`$INDEX\`. Publishing would add it as a new set." ;;
-            *) echo "::error::Unrecognised result from the host: $OUT"; exit 1 ;;
-          esac
-          report "$LINE" "" "Commit \`${COMMIT:0:7}\`${REQUESTER:+, requested by $REQUESTER}."
+          # The host's answer: the index, how many sets it now holds, and the
+          # sets grouped by what happened to them.
+          INDEX=$(jq -er '.index' <<<"$OUT")
+          SETS_NOW=$(jq -er '.sets' <<<"$OUT")
+          count() { jq -r --arg k "$1" '.results[$k] // [] | length' <<<"$OUT"; }
+          BODY=""
+          section() {  # outcome, heading: lists the sets with that outcome, if any
+            local items
+            items=$(jq -r --arg k "$1" '.results[$k] // [] | .[] | "- `\(.)`"' <<<"$OUT")
+            [[ -n "$items" ]] || return 0
+            BODY+=$'\n'"$2"$'\n\n'"$items"$'\n'
+          }
+
+          if [[ "$MODE" == publish-all ]]; then
+            if [[ "$DRY_RUN" == true ]]; then
+              LINE="Dry run: $(count would_update) sets differ from \`$INDEX\` and would have their documents replaced; $(count in_sync) already match it."
+              section would_update "Would be published:"
+            elif [[ "$(count updated)" -gt 0 ]]; then
+              LINE=":white_check_mark: $(count updated) sets published: their documents in \`$INDEX\` were replaced. $(count in_sync) already matched it."
+              section updated "Published:"
+            else
+              LINE="Every set was already published: \`$INDEX\` matches the repository for all $(count in_sync) it holds. Nothing was written."
+            fi
+            section stale "Left out, because a later run for the set has already been applied:"
+            section unpublished "In the repository but not in the index, and left that way. Publish one by its slug to add it:"
+            section not_in_repo "In the index but not in the repository, and left that way. Unpublish one with the delete mode:"
+          else
+            # One set, so one outcome.
+            RESULT=$(jq -r '.results | keys[0]' <<<"$OUT")
+            URL="https://dp.la/primary-source-sets/$SLUG"
+            case "$RESULT" in
+              updated)      LINE=":white_check_mark: \`$SLUG\` is published: its document in \`$INDEX\` was replaced. [$URL]($URL)" ;;
+              created)      LINE=":white_check_mark: \`$SLUG\` is published as a new set; \`$INDEX\` now holds $SETS_NOW. [$URL]($URL)" ;;
+              in_sync)      LINE="\`$SLUG\` was already published: \`$INDEX\` matches the repository. Nothing was written." ;;
+              would_update) LINE="Dry run: \`$SLUG\` differs from \`$INDEX\`. Publishing would replace its document." ;;
+              would_create) LINE="Dry run: \`$SLUG\` is not in \`$INDEX\`. Publishing would add it as a new set." ;;
+              deleted)      LINE=":white_check_mark: \`$SLUG\` is unpublished: its document was removed from \`$INDEX\`, which now holds $SETS_NOW. Its files in the repository were not touched." ;;
+              would_delete) LINE="Dry run: \`$SLUG\` is in \`$INDEX\`. Unpublishing would remove its document." ;;
+              absent)       LINE="\`$SLUG\` is not published: \`$INDEX\` has no document for it. Nothing was removed." ;;
+              *) echo "::error::Unrecognised result from the host: $OUT"; exit 1 ;;
+            esac
+          fi
+          report "$LINE" "$BODY" "Commit \`${COMMIT:0:7}\`${REQUESTER:+, requested by $REQUESTER}."
 
       # The step above reports its own failures. This covers the job failing
       # before it ran at all, which is always before anything was sent.
       - name: Report a failure before indexing
         if: failure() && steps.index.conclusion == 'skipped'
-        env:
-          SLUG: ${{ inputs.slug }}
         run: |
           {
             echo "### Index"
-            echo ":x: \`$SLUG\` was **not** published: the job failed before indexing started. The index was not changed."
+            echo ":x: The index was not changed: the job failed before anything was sent to the host."
           } >> "$GITHUB_STEP_SUMMARY"

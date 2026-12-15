@@ -29,12 +29,45 @@ whose source files are newer than their merged document. It cannot see a set tha
 but never indexed; a dry run of that set can.
 
 Tick **dry_run** (`-f dry_run=true`) to see whether the set differs from what is live without
-changing the index.
+changing the index. It works in every mode.
 
 A run fails, and says why, when the index is write-blocked, when more than one document
 claims the set, or when the document it fetched is not the one it merged. A failure before the
 write says the set was not published. A failure after it, or one where the outcome is unknown,
 says so instead and asks for a dry run, which shows whether the index matches the repository.
+
+## Publishing every set
+
+Choose the **publish-all** mode and leave the slug empty:
+
+```bash
+gh workflow run publish-set.yml --repo dpla/pss-json -f mode=publish-all
+```
+
+It merges every set, commits the merged documents that changed, and replaces the live document
+of each set that differs from it. Sets that already match are left alone, so it is safe to run
+at any time, and a dry run lists exactly which sets it would publish.
+
+It never adds a set. One that is in the repository but not in the index is either new and not
+yet published, or was unpublished on purpose, and this mode cannot tell which, so it leaves the
+set out and names it in the summary. Publish such a set by its slug. The summary also names any
+set the index holds that the repository does not.
+
+If a run stops partway, the sets it had already replaced stay replaced; its summary says the
+outcome could not be confirmed and the error lists them. Running it again finishes the rest.
+
+## Unpublishing a set
+
+Choose the **delete** mode with the set's slug:
+
+```bash
+gh workflow run publish-set.yml --repo dpla/pss-json -f mode=delete -f slug=space-race
+```
+
+It removes the set's document from the live index, and the set is gone from dp.la as soon as
+the run finishes. Nothing in this repository changes: the set's files stay where they are, and
+the set does not have to be in the repository at all, so this also removes one whose files were
+deleted. To put a set back, publish it by its slug. **publish-all** will not.
 
 ### Setup
 
@@ -48,7 +81,8 @@ The workflow needs, once:
 
 ## Rebuilding the whole index
 
-Only needed to change the index mapping or to start again from scratch.
+Only needed to change how an existing field is mapped, or to start again from scratch: the
+workflow publishes into the index behind the alias and does not create one.
 
 Run the `pss-merge.py` script against all sets (contents of ./data/)
 
