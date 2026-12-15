@@ -83,13 +83,14 @@ The workflow needs, once:
 
 ### Notifications
 
-A run that changes the index posts one message saying which sets were published or unpublished,
-who ran it and for whom: to #tech-alerts in DPLA's Slack, to the mirror Slack workspace and to
-the Microsoft Teams channel. Dry runs, runs that found nothing to change and failed runs post
-nothing. Each destination is optional and is skipped when its repository secret is not set:
-`SLACK_BOT_TOKEN` (with `SLACK_CHANNEL` to post somewhere other than #tech-alerts),
-`SLACK_MIRROR_WEBHOOK` and `TEAMS_MIRROR_WEBHOOK`. A notification that fails to send is a
-warning on the run, not a failure.
+A run that changes the index posts one message saying which sets were published or unpublished
+and who asked for it (the `requester` input, or whoever started the run when that is empty): to
+#tech-alerts in DPLA's Slack, to the mirror Slack workspace and to the Microsoft Teams channel.
+Dry runs, runs that found nothing to change and failed runs post nothing. Each destination is
+optional and is skipped when its repository secret is not set: `SLACK_BOT_TOKEN` (with
+`SLACK_CHANNEL` to post somewhere other than #tech-alerts), `SLACK_MIRROR_WEBHOOK` and
+`TEAMS_MIRROR_WEBHOOK`. A notification that fails to send is a warning on the run, not a
+failure.
 
 ## Rebuilding the whole index
 

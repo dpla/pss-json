@@ -809,8 +809,9 @@ jobs:
                end) as $m
             | (if $m.link and $sets[0] == $raw[0]
                then "https://dp.la/primary-source-sets/\($sets[0])" else null end) as $url
-            | ("Run by \(env.ACTOR | plain)"
-               + (env.REQUESTER | plain | if . == "" then "" else ", requested by \(.)" end)) as $who
+            # One name: whoever the run was for, or whoever started it by hand.
+            | (env.REQUESTER | plain
+               | if . == "" then "Run by \(env.ACTOR | plain)" else "Requested by \(.)" end) as $who
             # mark: what turns on the tick; b: what wraps bold text; link: makes
             # a link of [url, label]; nl: what ends a line.
             | def render(mark; b; link; nl):
