@@ -170,6 +170,7 @@ jobs:
           aws-region: us-east-1
 
       - name: Index the set
+        id: index
         env:
           BRIDGE_INSTANCE_ID: ${{ secrets.PSS_BRIDGE_INSTANCE_ID }}
           ES_URL: ${{ secrets.PSS_ES_URL }}
@@ -309,6 +310,27 @@ jobs:
             print(json.dumps({"result": expected, "index": index, "id": doc_id, "sets": count}))
         run: |
           set -euo pipefail
+
+          # Whatever way this step fails, the summary must say whether the
+          # index could have changed. Once the command has been sent, only a
+          # settled result can say it did not.
+          DISPATCHED=false
+          REPORTED=false
+          report() {
+            { echo "### Index"; echo "$1"; shift; printf '%s\n' "$@"; } >> "$GITHUB_STEP_SUMMARY"
+            REPORTED=true
+          }
+          on_exit() {
+            local rc=$?
+            [[ $rc -eq 0 || "$REPORTED" == true ]] && return
+            if [[ "$DISPATCHED" == true ]]; then
+              report ":warning: Could not confirm whether \`$SLUG\` was published: this step failed after the command was sent. The index may have changed. Run this workflow again with **dry_run** ticked: it reports whether the index matches the repository."
+            else
+              report ":x: \`$SLUG\` was **not** published: this step failed before anything was sent to the host. The index was not changed."
+            fi
+          }
+          trap on_exit EXIT
+
           for name in BRIDGE_INSTANCE_ID ES_URL COMMIT SHA256; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::$name is empty. Check the repository secrets and the merge job's outputs."
@@ -316,6 +338,13 @@ jobs:
             fi
           done
 
+          # The concurrency group keeps runs of this workflow apart, but not a
+          # command left running on the host by a job someone cancelled. The
+          # lock does: a later publish waits for the earlier command to finish,
+          # so the later one always writes last, and two cannot both decide a
+          # new set needs creating. If the lock cannot be had in time flock
+          # exits 1 without running the script, which reads as "not published".
+          #
           # The script travels base64-encoded so that no quoting layer between
           # here and the host's shell can alter it. Every argument is either
           # checked above (the slug), produced by the merge job, or a secret;
@@ -329,7 +358,7 @@ jobs:
                "f=$(mktemp /tmp/pss-publish.XXXXXX)",
                "trap \"rm -f $f\" EXIT",
                ("echo " + ($script | @sh) + " | base64 -d > $f"),
-               ("python3 $f " + ([$es, $repo, $slug, $commit, $sha256, $dry] | @sh))
+               ("flock -w 200 /run/pss-publish.lock python3 $f " + ([$es, $repo, $slug, $commit, $sha256, $dry] | @sh))
              ],
              executionTimeout: ["300"]}')
 
@@ -343,6 +372,7 @@ jobs:
             echo "::error::Could not send the SSM command."
             exit 1
           fi
+          DISPATCHED=true
           echo "SSM command: $CMD_ID"
 
           # SSM enforces two limits on the command: 60 seconds to reach the
@@ -383,22 +413,17 @@ jobs:
             # command never reaching the host. Everything else, including a
             # run SSM cut off or one still unsettled, may have written.
             CODE=$(jq -r '.ResponseCode' <<<"$INVOCATION")
-            DETAILS=$(jq -r '.StatusDetails' <<<"$INVOCATION")
+            # Compared without spaces: the API reference writes these values
+            # as "Delivery Timed Out", and the API returns "ExecutionTimedOut".
+            DETAILS=$(jq -r '.StatusDetails | gsub(" "; "")' <<<"$INVOCATION")
+            echo "::error::Indexing ended with status $STATUS ($DETAILS): ${ERR:-no error output}"
             if [[ "$STATUS" == "Failed" && "$DETAILS" == "Failed" && "$CODE" != "3" ]] \
                || [[ "$DETAILS" == "DeliveryTimedOut" || "$DETAILS" == "Undeliverable" ]]; then
               HEADLINE=":x: \`$SLUG\` was **not** published ($DETAILS). The index was not changed."
             else
               HEADLINE=":warning: Could not confirm whether \`$SLUG\` was published ($DETAILS). The index may have changed. Run this workflow again with **dry_run** ticked: it reports whether the index matches the repository."
             fi
-            echo "::error::Indexing ended with status $STATUS ($DETAILS): ${ERR:-no error output}"
-            {
-              echo "### Index"
-              echo "$HEADLINE"
-              echo
-              echo '```'
-              echo "${ERR:-no error output}"
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
+            report "$HEADLINE" "" '```' "${ERR:-no error output}" '```'
             exit 1
           fi
 
@@ -412,9 +437,16 @@ jobs:
             would_create) LINE="Dry run: \`$SLUG\` is not in \`$INDEX\`. Publishing would add it as a new set." ;;
             *) echo "::error::Unrecognised result from the host: $OUT"; exit 1 ;;
           esac
+          report "$LINE" "" "Commit \`${COMMIT:0:7}\`${REQUESTER:+, requested by $REQUESTER}."
+
+      # The step above reports its own failures. This covers the job failing
+      # before it ran at all, which is always before anything was sent.
+      - name: Report a failure before indexing
+        if: failure() && steps.index.conclusion == 'skipped'
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
           {
             echo "### Index"
-            echo "$LINE"
-            echo
-            echo "Commit \`${COMMIT:0:7}\`${REQUESTER:+, requested by $REQUESTER}."
+            echo ":x: \`$SLUG\` was **not** published: the job failed before indexing started. The index was not changed."
           } >> "$GITHUB_STEP_SUMMARY"
