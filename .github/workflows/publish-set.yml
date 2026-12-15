@@ -220,15 +220,17 @@ jobs:
             echo "### Merge"
             if [[ "$MODE" == publish ]]; then
               echo "Publishing \`$SLUG\` at \`${COMMIT:0:7}\`."
-              # Other sets whose merged document is out of date have source
-              # edits nobody has asked to publish. Say so; do not publish them.
+              # Other sets whose merged document is out of date have edits
+              # nobody has asked to publish: their own, or one to another
+              # set that changes their related sets. Say so; do not publish
+              # them.
               # This only sees a stale merge: a set that was merged and
               # committed but never indexed is not listed. A dry run is what
               # compares a set with the index.
               OTHERS=$(git status --porcelain -- data | awk '{print $2}' | sed -E 's|^data/([^/]+)/.*|- `\1`|' | sort -u)
               if [[ -n "$OTHERS" ]]; then
                 echo
-                echo "These sets have source edits newer than their merged document (not touched by this run):"
+                echo "These sets' merged documents are out of date (not touched by this run). Publish all sets to bring them up to date:"
                 echo
                 echo "$OTHERS"
               fi
