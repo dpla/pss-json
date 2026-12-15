@@ -1,8 +1,52 @@
 # pss-json
 
-script to rebuild the pss json
+The source of DPLA's primary source sets: one directory per set under `data/`, and
+`pss-merge.py`, which merges a set's files into the single document the site reads.
 
-Reindexing PSS documents to Elasticsearch
+## How a set reaches dp.la
+
+dp.la does not read this repository. It reads an Elasticsearch index (alias `dpla_pss`)
+through the DPLA API, on every request. A commit here changes nothing on the site until the
+set's merged document, `data/<slug>/updated_<slug>.json`, is in that index.
+
+```text
+set.json, guide.json, items/*.json  ->  pss-merge.py  ->  updated_<slug>.json  ->  index  ->  dp.la
+```
+
+## Publishing one set
+
+Run the **Publish set** workflow (Actions -> Publish set -> Run workflow) with the set's slug,
+which is its directory name under `data/`:
+
+```bash
+gh workflow run publish-set.yml --repo dpla/pss-json -f slug=space-race
+```
+
+It runs `pss-merge.py`, commits `updated_<slug>.json` if it changed, and replaces that set's
+document in the live index, or adds one if the set is new. The change is on dp.la as soon as
+the run finishes. Only the named set is published; the run's summary lists any other sets
+whose source files are newer than their merged document. It cannot see a set that was merged
+but never indexed; a dry run of that set can.
+
+Tick **dry_run** (`-f dry_run=true`) to see whether the set differs from what is live without
+changing the index.
+
+A run fails, and says why, when the index is write-blocked, when more than one document
+claims the set, or when the document it fetched is not the one it merged.
+
+### Setup
+
+The workflow needs, once:
+
+- an IAM role `github-actions-pss-json`, trusted for this repository's `main` branch through
+  GitHub's OIDC provider, allowed to send `AWS-RunShellScript` to the bridge instance and read
+  the result;
+- repository secrets `PSS_BRIDGE_INSTANCE_ID` (the instance that can reach Elasticsearch) and
+  `PSS_ES_URL` (the cluster's base URL, no trailing slash).
+
+## Rebuilding the whole index
+
+Only needed to change the index mapping or to start again from scratch.
 
 Run the `pss-merge.py` script against all sets (contents of ./data/)
 

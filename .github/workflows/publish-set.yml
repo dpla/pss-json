@@ -1,0 +1,365 @@
+name: Publish set
+
+# Publishes one primary source set to dp.la.
+#
+# dp.la reads sets from an Elasticsearch index (alias dpla_pss) through the
+# DPLA API, at request time. Committing to this repo changes nothing on the
+# site: a set is live only once its merged document, updated_<slug>.json, is
+# in that index. This workflow does the two steps that used to be done by
+# hand:
+#
+#   merge   run pss-merge.py and commit updated_<slug>.json if it changed
+#   index   put that committed document into the index, replacing the set's
+#           existing document or creating one for a new set
+#
+# The split into two jobs is a privilege boundary, not tidiness. `merge` runs
+# code from this repo (pss-merge.py) and holds no AWS credentials. `index`
+# holds AWS credentials and runs no code from this repo: everything it
+# executes is in this file, and the only thing it takes from the repo is the
+# merged JSON document, fetched by commit and checked against the checksum
+# `merge` computed. Keep it that way: a script moved out of this file and
+# into the repo could be changed by anything that can commit here, and would
+# then run on the bridge host.
+#
+# OIDC credentials are restricted to main by the role trust policy.
+
+run-name: "Publish ${{ inputs.slug }}${{ inputs.dry_run && ' (dry run)' || '' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Set to publish: its directory name under data/ (e.g. space-race)"
+        required: true
+        type: string
+      dry_run:
+        description: "Compare with the live index and report, without changing the index (the merged document is still committed)"
+        required: false
+        type: boolean
+        default: false
+      requester:
+        description: "Who asked for this, when dispatched on someone's behalf (optional)"
+        required: false
+        type: string
+
+# One publish at a time: two runs must not push to main, or write the same
+# document, at once. Queued runs wait rather than cancel.
+concurrency:
+  group: publish-set
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Merge
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+      sha256: ${{ steps.commit.outputs.sha256 }}
+    steps:
+      - name: Enforce main branch
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::This workflow must run from main."
+            exit 1
+          fi
+
+      - name: Check the slug
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          if [[ ! "$SLUG" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+            echo "::error::Not a set slug: lowercase letters, digits and hyphens only."
+            exit 1
+          fi
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+
+      - name: Merge
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          if [[ ! -f "data/$SLUG/set.json" ]]; then
+            echo "::error::No such set: data/$SLUG/set.json does not exist."
+            exit 1
+          fi
+          # pss-merge.py rebuilds every set and prints each guide as it goes.
+          python3 pss-merge.py data/ > /dev/null
+
+          MERGED="data/$SLUG/updated_$SLUG.json"
+          python3 - "$MERGED" "$SLUG" <<'PY'
+          import json, sys
+          path, slug = sys.argv[1:]
+          doc = json.load(open(path))
+          want = f"https://dp.la/primary-source-sets/sets/{slug}"
+          if doc.get("@id") != want:
+              sys.exit(f"::error::{path} has @id {doc.get('@id')!r}; expected {want!r}. "
+                       "The site finds a set by this value.")
+          parts = doc.get("hasPart", [])
+          kinds = [p.get("disambiguatingDescription") for p in parts]
+          print(f"{slug}: {kinds.count('source')} sources, "
+                f"{kinds.count('guide')} teaching guide(s), "
+                f"{sum(1 for p in parts if p.get('name') in ('Overview', 'Resources'))} prose blocks")
+          if kinds.count("source") == 0:
+              print("::warning::This set has no sources.")
+          if kinds.count("guide") == 0:
+              print("::warning::This set has no teaching guide.")
+          PY
+
+      - name: Commit the merged document
+        id: commit
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          MERGED="data/$SLUG/updated_$SLUG.json"
+          git add -- "$MERGED"
+          if git diff --cached --quiet; then
+            echo "$MERGED already matches its sources; nothing to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --quiet -m "$SLUG: regenerate merged document for publishing"
+            git push --quiet origin HEAD:main
+            echo "Committed $MERGED."
+          fi
+
+          # Other sets whose merged document is out of date have source edits
+          # nobody has asked to publish. Say so; do not publish them. This only
+          # sees a stale merge: a set that was merged and committed but never
+          # indexed is not listed. A dry run is what compares a set with the index.
+          COMMIT=$(git rev-parse HEAD)
+          OTHERS=$(git status --porcelain -- data | awk '{print $2}' | sed -E 's|^data/([^/]+)/.*|\1|' | sort -u)
+          {
+            echo "### Merge"
+            echo "Publishing \`$SLUG\` at \`${COMMIT:0:7}\`."
+            if [[ -n "$OTHERS" ]]; then
+              echo
+              echo "These sets have source edits newer than their merged document (not touched by this run):"
+              echo
+              echo "$OTHERS" | sed 's/^/- `/; s/$/`/'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$MERGED" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+  index:
+    name: Index
+    needs: merge
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502  # v4.0.2
+        with:
+          role-to-assume: arn:aws:iam::283408157088:role/github-actions-pss-json
+          aws-region: us-east-1
+
+      - name: Index the set
+        env:
+          BRIDGE_INSTANCE_ID: ${{ secrets.PSS_BRIDGE_INSTANCE_ID }}
+          ES_URL: ${{ secrets.PSS_ES_URL }}
+          SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          REQUESTER: ${{ inputs.requester }}
+          COMMIT: ${{ needs.merge.outputs.commit }}
+          SHA256: ${{ needs.merge.outputs.sha256 }}
+          # Runs on the bridge host, which can reach Elasticsearch. Standard
+          # library only, and nothing newer than Python 3.6.
+          REMOTE_SCRIPT: |
+            import hashlib, json, sys, urllib.error, urllib.request
+
+            es, repo, slug, commit, sha256, dry_run = sys.argv[1:7]
+            dry_run = dry_run == "true"
+            ALIAS = "dpla_pss"
+            SET_ID = "https://dp.la/primary-source-sets/sets/" + slug
+
+            def call(method, url, body=None):
+                data = None if body is None else body if isinstance(body, bytes) else json.dumps(body).encode()
+                req = urllib.request.Request(url, data=data, method=method,
+                                             headers={"Content-Type": "application/json"})
+                try:
+                    with urllib.request.urlopen(req, timeout=20) as resp:
+                        return resp.read()
+                except urllib.error.HTTPError as e:
+                    sys.exit("%s %s -> HTTP %s: %s" % (method, url.replace(es, "<es>"), e.code,
+                                                        e.read().decode("utf-8", "replace")[:600]))
+
+            def es_json(method, path, body=None):
+                return json.loads(call(method, es + path, body))
+
+            # The document, exactly as committed.
+            raw = call("GET", "https://raw.githubusercontent.com/%s/%s/data/%s/updated_%s.json"
+                              % (repo, commit, slug, slug))
+            got = hashlib.sha256(raw).hexdigest()
+            if got != sha256:
+                sys.exit("Checksum mismatch: fetched %s, the merge job produced %s." % (got, sha256))
+            doc = json.loads(raw)
+            if doc.get("@id") != SET_ID:
+                sys.exit("Document @id is %r, expected %r." % (doc.get("@id"), SET_ID))
+
+            # The one index behind the alias the API reads.
+            indices = list(es_json("GET", "/_alias/" + ALIAS))
+            if len(indices) != 1:
+                sys.exit("Alias %s points at %d indices (%s); expected exactly one."
+                         % (ALIAS, len(indices), ", ".join(sorted(indices))))
+            index = indices[0]
+
+            # Find this set's document by reading every @id and comparing here.
+            # A term query would depend on how @id happens to be mapped, and a
+            # query that silently matches nothing would have this create a
+            # duplicate, so "not found" has to be a positive finding.
+            found = es_json("POST", "/%s/_search" % index,
+                            {"size": 10000, "_source": ["@id"], "query": {"match_all": {}}})
+            shards = found.get("_shards", {})
+            total = found["hits"]["total"]
+            total = total["value"] if isinstance(total, dict) else total
+            hits = found["hits"]["hits"]
+            if found.get("timed_out") or shards.get("failed", 0) or len(hits) != total:
+                sys.exit("Could not read every set from %s (timed_out=%s, shards failed=%s, "
+                         "read %d of %d); refusing to guess whether %s exists."
+                         % (index, found.get("timed_out"), shards.get("failed"), len(hits), total, slug))
+            matches = [h["_id"] for h in hits if h.get("_source", {}).get("@id") == SET_ID]
+            if len(matches) > 1:
+                sys.exit("%d documents in %s have @id %s (%s). Remove the duplicates by hand first."
+                         % (len(matches), index, SET_ID, ", ".join(matches)))
+            doc_id = matches[0] if matches else None
+
+            if doc_id:
+                live = es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"]
+                if live == doc:
+                    print(json.dumps({"result": "in_sync", "index": index, "id": doc_id, "sets": total}))
+                    sys.exit(0)
+            action = "update" if doc_id else "create"
+            if dry_run:
+                print(json.dumps({"result": "would_" + action, "index": index, "id": doc_id, "sets": total}))
+                sys.exit(0)
+
+            # Elasticsearch 7.3 sets this block on every index when a disk
+            # passes the flood-stage watermark, and never lifts it. Clearing it
+            # is a decision for a person, with the disks checked first.
+            settings = es_json("GET", "/%s/_settings?flat_settings=true" % index)[index]["settings"]
+            for key in ("index.blocks.read_only_allow_delete", "index.blocks.read_only", "index.blocks.write"):
+                if str(settings.get(key, "false")).lower() == "true":
+                    sys.exit("%s is write-blocked (%s). Check disk space with _cat/allocation, "
+                             "then clear the block by hand and run this again." % (index, key))
+
+            if doc_id:
+                written = es_json("PUT", "/%s/_doc/%s?refresh=true" % (index, doc_id), raw)
+            else:
+                written = es_json("POST", "/%s/_doc?refresh=true" % index, raw)
+            expected = "updated" if doc_id else "created"
+            if written.get("result") != expected or written.get("_shards", {}).get("failed", 0):
+                sys.exit("Unexpected response to the write: %s" % json.dumps(written))
+
+            # Read it back, and count: one more set for a create, the same for an update.
+            doc_id = written["_id"]
+            if es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"] != doc:
+                sys.exit("Wrote %s/%s but it does not read back as the committed document." % (index, doc_id))
+            count = es_json("GET", "/%s/_count" % index)["count"]
+            want = total + (0 if expected == "updated" else 1)
+            if count != want:
+                sys.exit("%s now holds %d sets; expected %d." % (index, count, want))
+            print(json.dumps({"result": expected, "index": index, "id": doc_id, "sets": count}))
+        run: |
+          set -euo pipefail
+          for name in BRIDGE_INSTANCE_ID ES_URL COMMIT SHA256; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::$name is empty. Check the repository secrets and the merge job's outputs."
+              exit 1
+            fi
+          done
+
+          # The script travels base64-encoded so that no quoting layer between
+          # here and the host's shell can alter it. Every argument is either
+          # checked above (the slug), produced by the merge job, or a secret;
+          # jq's @sh quotes them all regardless.
+          PARAMS=$(jq -n \
+            --arg script "$(printf '%s' "$REMOTE_SCRIPT" | base64 -w0)" \
+            --arg es "$ES_URL" --arg repo "$GITHUB_REPOSITORY" --arg slug "$SLUG" \
+            --arg commit "$COMMIT" --arg sha256 "$SHA256" --arg dry "$DRY_RUN" \
+            '{commands: [
+               "set -eu",
+               "f=$(mktemp /tmp/pss-publish.XXXXXX)",
+               "trap \"rm -f $f\" EXIT",
+               ("echo " + ($script | @sh) + " | base64 -d > $f"),
+               ("python3 $f " + ([$es, $repo, $slug, $commit, $sha256, $dry] | @sh))
+             ],
+             executionTimeout: ["300"]}')
+
+          if ! CMD_ID=$(aws ssm send-command \
+              --instance-ids "$BRIDGE_INSTANCE_ID" \
+              --document-name AWS-RunShellScript \
+              --comment "Publish PSS set $SLUG" \
+              --parameters "$PARAMS" \
+              --query 'Command.CommandId' --output text); then
+            echo "::error::Could not send the SSM command."
+            exit 1
+          fi
+          echo "SSM command: $CMD_ID"
+
+          # executionTimeout (above) is what SSM enforces on the host: five
+          # minutes, where the script's own HTTP timeouts add up to under three.
+          # This wait is bounded by the clock and outlasts it, so it always ends
+          # on a status SSM has settled, never on a command that is still
+          # running and may yet write.
+          DEADLINE=$(( $(date +%s) + 420 ))
+          while :; do
+            sleep 3
+            # The invocation is not readable for the first second or two.
+            STATUS=$(aws ssm get-command-invocation \
+              --cli-connect-timeout 10 --cli-read-timeout 20 \
+              --command-id "$CMD_ID" --instance-id "$BRIDGE_INSTANCE_ID" \
+              --query 'Status' --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in
+              Success|Failed|Cancelled|TimedOut) break ;;
+            esac
+            [[ "$(date +%s)" -lt "$DEADLINE" ]] || break
+          done
+
+          if ! INVOCATION=$(aws ssm get-command-invocation --command-id "$CMD_ID" \
+              --instance-id "$BRIDGE_INSTANCE_ID" --output json); then
+            echo "::error::Could not read the SSM command's result (last status: $STATUS)."
+            exit 1
+          fi
+          STATUS=$(jq -r '.Status' <<<"$INVOCATION")
+          OUT=$(jq -r '.StandardOutputContent' <<<"$INVOCATION")
+          ERR=$(jq -r '.StandardErrorContent' <<<"$INVOCATION" | sed "s|$ES_URL|<es>|g")
+          [[ -n "$OUT" ]] && echo "$OUT"
+          [[ -n "$ERR" ]] && echo "$ERR"
+
+          if [[ "$STATUS" != "Success" ]]; then
+            echo "::error::Indexing ended with status $STATUS: ${ERR:-no error output}"
+            {
+              echo "### Index"
+              echo ":x: \`$SLUG\` was **not** published ($STATUS)."
+              echo
+              echo '```'
+              echo "${ERR:-no error output}"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          read -r RESULT INDEX SETS < <(jq -r '"\(.result) \(.index) \(.sets)"' <<<"$OUT")
+          URL="https://dp.la/primary-source-sets/$SLUG"
+          case "$RESULT" in
+            updated)      LINE=":white_check_mark: \`$SLUG\` is published: its document in \`$INDEX\` was replaced. [$URL]($URL)" ;;
+            created)      LINE=":white_check_mark: \`$SLUG\` is published as a new set; \`$INDEX\` now holds $SETS. [$URL]($URL)" ;;
+            in_sync)      LINE="\`$SLUG\` was already published: \`$INDEX\` matches the repository. Nothing was written." ;;
+            would_update) LINE="Dry run: \`$SLUG\` differs from \`$INDEX\`. Publishing would replace its document." ;;
+            would_create) LINE="Dry run: \`$SLUG\` is not in \`$INDEX\`. Publishing would add it as a new set." ;;
+            *) echo "::error::Unrecognised result from the host: $OUT"; exit 1 ;;
+          esac
+          {
+            echo "### Index"
+            echo "$LINE"
+            echo
+            echo "Commit \`${COMMIT:0:7}\`${REQUESTER:+, requested by $REQUESTER}."
+          } >> "$GITHUB_STEP_SUMMARY"
