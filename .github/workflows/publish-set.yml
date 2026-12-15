@@ -33,6 +33,11 @@ name: Publish set
 # into the repo could be changed by anything that can commit here, and would
 # then run on the bridge host.
 #
+# A third job, `notify`, posts one message when a run has changed the index:
+# to DPLA Slack, to the mirror workspace and to Microsoft Teams. It holds the
+# notification secrets and nothing else, and runs no code from this repo. Dry
+# runs, runs that found nothing to change and failed runs post nothing.
+#
 # OIDC credentials are restricted to main by the role trust policy.
 
 run-name: "${{ inputs.mode == 'publish-all' && 'Publish all sets' || format('{0} {1}', inputs.mode == 'delete' && 'Unpublish' || 'Publish', inputs.slug) }}${{ inputs.dry_run && ' (dry run)' || '' }}"
@@ -74,6 +79,11 @@ concurrency:
 
 permissions: {}
 
+env:
+  # What a set's slug looks like. Checked before a slug is used, and again
+  # before one is put into a notification.
+  SLUG_RE: '^[a-z0-9][a-z0-9-]*$'
+
 jobs:
   merge:
     name: Merge
@@ -100,7 +110,7 @@ jobs:
         run: |
           case "$MODE" in
             publish|delete)
-              if [[ ! "$SLUG" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+              if [[ ! "$SLUG" =~ $SLUG_RE ]]; then  # unquoted, so bash reads it as a regex
                 echo "::error::Not a set slug: lowercase letters, digits and hyphens only."
                 exit 1
               fi ;;
@@ -272,6 +282,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       id-token: write
+    outputs:
+      notify: ${{ steps.index.outputs.notify }}
     steps:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502  # v4.0.2
@@ -343,7 +355,10 @@ jobs:
                 grouped = {}
                 for slug in sorted(results):
                     grouped.setdefault(results[slug], []).append(slug)
-                print(json.dumps({"index": index, "sets": count, "results": grouped}, sort_keys=True))
+                # The outcomes that are changes to the index, for the notification.
+                changed = dict((k, v) for k, v in grouped.items() if k in DONE.values())
+                print(json.dumps({"index": index, "sets": count, "results": grouped, "changed": changed},
+                                 sort_keys=True))
                 sys.exit(0)
 
             # Every document, exactly as committed, before anything is written:
@@ -731,6 +746,11 @@ jobs:
           fi
           report "$LINE" "$BODY" "Commit \`${COMMIT:0:7}\`${REQUESTER:+, requested by $REQUESTER}."
 
+          # What the notify job announces: the sets this run changed in the
+          # index, by outcome. Empty, and so no notification, when there are none.
+          NOTIFY=$(jq -c 'select(.changed != {}) | {changed, sets}' <<<"$OUT")
+          echo "notify=$NOTIFY" >> "$GITHUB_OUTPUT"
+
       # The step above reports its own failures. This covers the job failing
       # before it ran at all, which is always before anything was sent.
       - name: Report a failure before indexing
@@ -740,3 +760,110 @@ jobs:
             echo "### Index"
             echo ":x: The index was not changed: the job failed before anything was sent to the host."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Every post is best-effort: a notification that cannot be sent warns, and
+  # never fails a publish that has already happened.
+  notify:
+    name: Notify
+    needs: index
+    if: needs.index.outputs.notify != ''
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Post to Slack and Teams
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
+          SLACK_MIRROR_WEBHOOK: ${{ secrets.SLACK_MIRROR_WEBHOOK }}
+          TEAMS_MIRROR_WEBHOOK: ${{ secrets.TEAMS_MIRROR_WEBHOOK }}
+          NOTIFY: ${{ needs.index.outputs.notify }}
+          MODE: ${{ inputs.mode }}
+          REQUESTER: ${{ inputs.requester }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          # Renders one message in Slack's markup and in the Markdown a Teams
+          # card reads. Nothing typed by a person or named by a directory
+          # reaches either as it came: a slug that is not a slug becomes a
+          # placeholder with no link, and the requester keeps only letters,
+          # digits and a little punctuation, none of which can form a mention
+          # or a link.
+          MESSAGE_JQ: |
+            def plain: gsub("[^\\p{L}\\p{N} ._'-]"; "") | gsub("^ +| +$"; "") | .[0:80];
+            (env.NOTIFY | fromjson) as $n
+            | ($n.changed | keys[0]) as $result
+            | [$n.changed[][]] as $raw
+            | ($raw | map(if test(env.SLUG_RE) then . else "(unnamed set)" end)) as $sets
+            | ($sets | length) as $count
+            | (if env.MODE == "publish-all" then
+                 {head: "\($count) PSS set\(if $count == 1 then "" else "s" end) published",
+                  tail: (": " + ($sets[0:10] | join(", "))
+                         + (if $count > 10 then " and \($count - 10) more" else "" end))}
+               elif $result == "created" then
+                 {head: "PSS set \($sets[0]) published",
+                  tail: " as a new set; \($n.sets) sets are now live", link: true}
+               elif $result == "deleted" then
+                 {head: "PSS set \($sets[0]) unpublished",
+                  tail: "; \($n.sets) sets are now live"}
+               else
+                 {head: "PSS set \($sets[0]) published", tail: " (updated)", link: true}
+               end) as $m
+            | (if $m.link and $sets[0] == $raw[0]
+               then "https://dp.la/primary-source-sets/\($sets[0])" else null end) as $url
+            # One name: whoever the run was for, or whoever started it by hand.
+            | (env.REQUESTER | plain
+               | if . == "" then "Run by \(env.ACTOR | plain)" else "Requested by \(.)" end) as $who
+            # mark: what turns on the tick; b: what wraps bold text; link: makes
+            # a link of [url, label]; nl: what ends a line.
+            | def render(mark; b; link; nl):
+                "\(mark) \(b)\($m.head)\(b)\($m.tail)"
+                + (if $url then " — " + ([$url, "view on dp.la"] | link) else "" end)
+                + nl + $who + " · " + ([env.RUN_URL, "workflow run"] | link);
+              {slack: render(":white_check_mark:"; "*"; "<\(.[0])|\(.[1])>"; "\n"),
+               teams: render("✅"; "**"; "[\(.[1])](\(.[0]))"; "\n\n")}
+        run: |
+          set -euo pipefail
+          if ! MESSAGE=$(jq -cn "$MESSAGE_JQ"); then
+            echo "::warning::Could not compose the notification; nothing was posted."
+            exit 0
+          fi
+          jq -r '.slack' <<<"$MESSAGE"
+
+          post() {  # url, payload, extra curl arguments: prints the response
+            local url=$1 payload=$2
+            shift 2
+            curl -sf --connect-timeout 5 --max-time 10 "$url" \
+              -H 'Content-Type: application/json' -d "$payload" "$@"
+          }
+
+          if [[ -n "$SLACK_BOT_TOKEN" ]]; then
+            PAYLOAD=$(jq -c --arg channel "${SLACK_CHANNEL:-C02HEU2L3}" \
+              '{channel: $channel, text: .slack, unfurl_links: false}' <<<"$MESSAGE")
+            # Slack answers 200 with ok=false when it refuses a message.
+            if ! RESP=$(post https://slack.com/api/chat.postMessage "$PAYLOAD" \
+                  -H "Authorization: Bearer $SLACK_BOT_TOKEN"); then
+              echo "::warning::Slack notification failed: no response."
+            elif ! jq -e '.ok' <<<"$RESP" > /dev/null; then
+              echo "::warning::Slack notification failed: $(jq -r '.error // "unknown error"' <<<"$RESP")"
+            fi
+          else
+            echo "::warning::SLACK_BOT_TOKEN is not set; nothing posted to Slack."
+          fi
+
+          if [[ -n "$SLACK_MIRROR_WEBHOOK" ]]; then
+            post "$SLACK_MIRROR_WEBHOOK" "$(jq -c '{text: .slack}' <<<"$MESSAGE")" > /dev/null \
+              || echo "::warning::Slack mirror post failed."
+          else
+            echo "::warning::SLACK_MIRROR_WEBHOOK is not set; nothing posted to the mirror workspace."
+          fi
+
+          if [[ -n "$TEAMS_MIRROR_WEBHOOK" ]]; then
+            PAYLOAD=$(jq -c '{type: "message", attachments: [{
+              contentType: "application/vnd.microsoft.card.adaptive",
+              content: {"$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                        type: "AdaptiveCard", version: "1.4", msteams: {width: "Full"},
+                        body: [{type: "TextBlock", wrap: true, text: .teams}]}}]}' <<<"$MESSAGE")
+            post "$TEAMS_MIRROR_WEBHOOK" "$PAYLOAD" > /dev/null \
+              || echo "::warning::Teams mirror post failed."
+          else
+            echo "::warning::TEAMS_MIRROR_WEBHOOK is not set; nothing posted to Teams."
+          fi
