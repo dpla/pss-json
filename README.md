@@ -28,13 +28,48 @@ the run finishes. Only the named set is published; the run's summary lists any o
 whose source files are newer than their merged document. It cannot see a set that was merged
 but never indexed; a dry run of that set can.
 
-Tick **dry_run** (`-f dry_run=true`) to see whether the set differs from what is live without
-changing the index.
+**dry_run** (`-f dry_run=true`) skips only the index write. The run still merges, and if a
+merged document changed it commits that document and pushes it to `main`. (The delete mode
+merges nothing, so its dry run changes nothing anywhere.) Tick it to see whether the set
+differs from what is live without changing the index. It works in every mode.
 
 A run fails, and says why, when the index is write-blocked, when more than one document
 claims the set, or when the document it fetched is not the one it merged. A failure before the
 write says the set was not published. A failure after it, or one where the outcome is unknown,
 says so instead and asks for a dry run, which shows whether the index matches the repository.
+
+## Publishing every set
+
+Choose the **publish-all** mode and leave the slug empty:
+
+```bash
+gh workflow run publish-set.yml --repo dpla/pss-json -f mode=publish-all
+```
+
+It merges every set, commits the merged documents that changed, and replaces the live document
+of each set that differs from it. Sets that already match are left alone, so it is safe to run
+at any time, and a dry run lists exactly which sets it would publish.
+
+It never adds a set. One that is in the repository but not in the index is either new and not
+yet published, or was unpublished on purpose, and this mode cannot tell which, so it leaves the
+set out and names it in the summary. Publish such a set by its slug. The summary also names any
+set the index holds that the repository does not.
+
+If a run stops partway, the sets it had already replaced stay replaced; its summary says the
+outcome could not be confirmed and the error lists them. Running it again finishes the rest.
+
+## Unpublishing a set
+
+Choose the **delete** mode with the set's slug:
+
+```bash
+gh workflow run publish-set.yml --repo dpla/pss-json -f mode=delete -f slug=space-race
+```
+
+It removes the set's document from the live index, and the set is gone from dp.la as soon as
+the run finishes. Nothing in this repository changes: the set's files stay where they are, and
+the set does not have to be in the repository at all, so this also removes one whose files were
+deleted. To put a set back, publish it by its slug. **publish-all** will not.
 
 ### Setup
 
@@ -48,7 +83,12 @@ The workflow needs, once:
 
 ## Rebuilding the whole index
 
-Only needed to change the index mapping or to start again from scratch.
+Only needed to change how an existing field is mapped, or to start again from scratch: the
+workflow publishes into the index behind the alias and does not create one.
+
+Before starting, wait for any Publish set run in progress to finish, and do not start another,
+in any mode, until the alias has switched. A set published or unpublished in the current index
+while the new one is being built is not carried into it, and the switch would undo the change.
 
 Run the `pss-merge.py` script against all sets (contents of ./data/)
 
@@ -120,6 +160,30 @@ Index updated documents from the ./sets/ directory (updated+[set name].json)
 ```
 find . -name "*updated_*.json" -type f | xargs -I{} sh -c 'echo "$1" "./$(basename ${1%.*}).${1##*.}"' -- {} | xargs -n 2 -P 8 sh -c 'curl -XPOST http://ES_NODE:9200/[INDEX]/_doc -H "Content-Type: application/json" -d @"$0"'
 ```
+
+That command indexes every merged document in the repository, including any set that was
+unpublished with the **delete** mode, since unpublishing leaves a set's files in place. It also
+leaves out any set the current index holds whose files are no longer in the repository. Before
+switching the alias, compare the two indexes in both directions:
+
+```
+set -euo pipefail
+for i in dpla_pss [INDEX]; do
+  curl -fsS "http://[ES_NODE]:9200/$i/_search?size=10000&_source=@id" | jq -er '.hits.hits[]._source["@id"]' | sort > $i.ids
+done
+wc -l dpla_pss.ids [INDEX].ids
+echo "Only in the new index:";     comm -13 dpla_pss.ids [INDEX].ids
+echo "Only in the current index:"; comm -23 dpla_pss.ids [INDEX].ids
+```
+
+Run it in bash. It stops if either search fails or returns no sets: an empty list would make
+the comparison report nothing, whatever the indexes hold. Check that each line count matches
+that index's `_count` before trusting the comparison.
+
+A set only in the new index would be published by the switch: remove it from the new index if
+it should stay unpublished. A set only in the current index would be taken off dp.la by the
+switch: copy its document across, or decide that it should go. Switch only when both lists are
+empty or every entry is accounted for.
 
 Flop the alias to the new index
 
