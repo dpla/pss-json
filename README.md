@@ -159,12 +159,24 @@ find . -name "*updated_*.json" -type f | xargs -I{} sh -c 'echo "$1" "./$(basena
 That command indexes every merged document in the repository, including any set that was
 unpublished with the **delete** mode, since unpublishing leaves a set's files in place. Before
 switching the alias, list the sets the new index holds that the current one does not, and
-remove from the new index each one that should stay unpublished:
+remove from the new index each one that should stay unpublished.
+
+Do not run the Publish set workflow, in any mode, from this point until the alias has switched.
+A set published or unpublished in the current index after the comparison would not be carried
+into the new one, and the switch would undo it.
 
 ```
-for i in dpla_pss [INDEX]; do curl -s "http://[ES_NODE]:9200/$i/_search?size=10000&_source=@id" | jq -r '.hits.hits[]._source["@id"]' | sort > $i.ids; done
+set -euo pipefail
+for i in dpla_pss [INDEX]; do
+  curl -fsS "http://[ES_NODE]:9200/$i/_search?size=10000&_source=@id" | jq -er '.hits.hits[]._source["@id"]' | sort > $i.ids
+done
+wc -l dpla_pss.ids [INDEX].ids
 comm -13 dpla_pss.ids [INDEX].ids
 ```
+
+Run it in bash. It stops if either search fails or returns no sets: an empty list would make
+the comparison report nothing, whatever the new index holds. Check that each line count matches
+that index's `_count` before trusting the comparison.
 
 Flop the alias to the new index
 
