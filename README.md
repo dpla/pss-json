@@ -85,6 +85,10 @@ The workflow needs, once:
 Only needed to change how an existing field is mapped, or to start again from scratch: the
 workflow publishes into the index behind the alias and does not create one.
 
+Before starting, wait for any Publish set run in progress to finish, and do not start another,
+in any mode, until the alias has switched. A set published or unpublished in the current index
+while the new one is being built is not carried into it, and the switch would undo the change.
+
 Run the `pss-merge.py` script against all sets (contents of ./data/)
 
 Create a new index with filterable fields for keyword and time period values
@@ -157,13 +161,9 @@ find . -name "*updated_*.json" -type f | xargs -I{} sh -c 'echo "$1" "./$(basena
 ```
 
 That command indexes every merged document in the repository, including any set that was
-unpublished with the **delete** mode, since unpublishing leaves a set's files in place. Before
-switching the alias, list the sets the new index holds that the current one does not, and
-remove from the new index each one that should stay unpublished.
-
-Do not run the Publish set workflow, in any mode, from this point until the alias has switched.
-A set published or unpublished in the current index after the comparison would not be carried
-into the new one, and the switch would undo it.
+unpublished with the **delete** mode, since unpublishing leaves a set's files in place. It also
+leaves out any set the current index holds whose files are no longer in the repository. Before
+switching the alias, compare the two indexes in both directions:
 
 ```
 set -euo pipefail
@@ -171,12 +171,18 @@ for i in dpla_pss [INDEX]; do
   curl -fsS "http://[ES_NODE]:9200/$i/_search?size=10000&_source=@id" | jq -er '.hits.hits[]._source["@id"]' | sort > $i.ids
 done
 wc -l dpla_pss.ids [INDEX].ids
-comm -13 dpla_pss.ids [INDEX].ids
+echo "Only in the new index:";     comm -13 dpla_pss.ids [INDEX].ids
+echo "Only in the current index:"; comm -23 dpla_pss.ids [INDEX].ids
 ```
 
 Run it in bash. It stops if either search fails or returns no sets: an empty list would make
-the comparison report nothing, whatever the new index holds. Check that each line count matches
+the comparison report nothing, whatever the indexes hold. Check that each line count matches
 that index's `_count` before trusting the comparison.
+
+A set only in the new index would be published by the switch: remove it from the new index if
+it should stay unpublished. A set only in the current index would be taken off dp.la by the
+switch: copy its document across, or decide that it should go. Switch only when both lists are
+empty or every entry is accounted for.
 
 Flop the alias to the new index
 
