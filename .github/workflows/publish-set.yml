@@ -852,6 +852,8 @@ jobs:
           if [[ -n "$SLACK_MIRROR_WEBHOOK" ]]; then
             post "$SLACK_MIRROR_WEBHOOK" "$(jq -c '{text: .slack}' <<<"$MESSAGE")" > /dev/null \
               || echo "::warning::Slack mirror post failed."
+          else
+            echo "::warning::SLACK_MIRROR_WEBHOOK is not set; nothing posted to the mirror workspace."
           fi
 
           if [[ -n "$TEAMS_MIRROR_WEBHOOK" ]]; then
@@ -862,4 +864,6 @@ jobs:
                         body: [{type: "TextBlock", wrap: true, text: .teams}]}}]}' <<<"$MESSAGE")
             post "$TEAMS_MIRROR_WEBHOOK" "$PAYLOAD" > /dev/null \
               || echo "::warning::Teams mirror post failed."
+          else
+            echo "::warning::TEAMS_MIRROR_WEBHOOK is not set; nothing posted to Teams."
           fi
