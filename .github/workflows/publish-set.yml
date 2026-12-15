@@ -398,10 +398,11 @@ jobs:
 
           # From here the command may be running: a send whose answer never
           # arrives can still have been accepted. Only an exit code that means
-          # nothing was started takes that back: 2 and 252 (the CLI rejected
-          # the command line), 253 (its environment or configuration is invalid)
-          # and 254 (AWS answered with an error). Anything else, 255 included,
-          # leaves it unknown.
+          # no request was made takes that back: 2 and 252 (the CLI rejected
+          # the command line) and 253 (its environment or configuration is
+          # invalid). An error from AWS itself (254) does not: the CLI retries,
+          # and an earlier attempt may have been accepted before a later one
+          # was refused.
           DISPATCHED=true
           SEND_RC=0
           CMD_ID=$(aws ssm send-command \
@@ -412,7 +413,7 @@ jobs:
               --parameters "$PARAMS" \
               --query 'Command.CommandId' --output text) || SEND_RC=$?
           if [[ $SEND_RC -ne 0 ]]; then
-            case $SEND_RC in 2|252|253|254) DISPATCHED=false ;; esac
+            case $SEND_RC in 2|252|253) DISPATCHED=false ;; esac
             echo "::error::Could not send the SSM command (aws exited $SEND_RC)."
             exit 1
           fi
