@@ -28,9 +28,10 @@ the run finishes. Only the named set is published; the run's summary lists any o
 whose source files are newer than their merged document. It cannot see a set that was merged
 but never indexed; a dry run of that set can.
 
-Tick **dry_run** (`-f dry_run=true`) to see whether the set differs from what is live without
-changing the index. It works in every mode. A dry run skips only the index write: it still
-merges, and if a merged document changed it commits that document and pushes it to `main`.
+**dry_run** (`-f dry_run=true`) skips only the index write. The run still merges, and if a
+merged document changed it commits that document and pushes it to `main`. (The delete mode
+merges nothing, so its dry run changes nothing anywhere.) Tick it to see whether the set
+differs from what is live without changing the index. It works in every mode.
 
 A run fails, and says why, when the index is write-blocked, when more than one document
 claims the set, or when the document it fetched is not the one it merged. A failure before the
