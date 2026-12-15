@@ -89,10 +89,30 @@ curl -XPUT http://[ES_NODE]:9200/[INDEX] -H "Content-Type: application/json" -d 
                         }
                     }
                 }
+            },
+            "hasPart":
+            {
+                "properties":
+                {
+                    "dplaItemId":
+                    {
+                        "type": "keyword"
+                    }
+                }
             }
         }
     }
 }'
+```
+
+`hasPart.dplaItemId` is declared so that it is an exact-match `keyword` rather than whatever
+Elasticsearch would infer from the first value it sees. The same mapping can be added to an
+existing index without rebuilding it, and should be before the first set carrying the field is
+published there:
+
+```
+curl -XPUT http://[ES_NODE]:9200/[INDEX]/_mapping -H "Content-Type: application/json" -d '
+{"properties": {"hasPart": {"properties": {"dplaItemId": {"type": "keyword"}}}}}'
 ```
 
 Index updated documents from the ./sets/ directory (updated+[set name].json)
@@ -172,3 +192,28 @@ curl -XGET http://[NODE]:9200/dpla_pss/_search\?pretty -H "Content-Type: applica
     ]
 }'
 ```
+
+## Which DPLA item a source is
+
+Every source, `data/<slug>/items/<id>.json`, has a top-level `dplaItemId`: the ID of the DPLA
+item the source was made from, the 32-character hex string at the end of its `dp.la/item/` URL.
+
+| Value | Meaning |
+|---|---|
+| `"4c7e92ad902233f6740d89459d2c4005"` | The source is this DPLA item. |
+| `""` | Not yet recorded. |
+| `null` | Checked, and there is no DPLA item for this source. |
+
+It holds the ID and nothing taken from the item. Partner, contributor, rights and the link to
+the partner's site are read from the item record when they are needed, so they cannot go stale
+here when a hub re-harvests.
+
+The field lives in the source file only. `pss-merge.py` copies each source into its entry in the
+set's `hasPart`, so the merged document carries `hasPart[].dplaItemId` for every source without
+`set.json` repeating it. A new source must include the field.
+
+`dplaItemId` is not a schema.org term, so each source's and each set's `@context` maps it to
+`https://dp.la/terms/dplaItemId`. The merged document takes its `@context` from `set.json`.
+
+The citation text still names the item's URL. That is editorial prose for readers; `dplaItemId`
+is the value programs should use.
