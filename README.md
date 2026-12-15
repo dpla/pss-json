@@ -29,7 +29,8 @@ whose source files are newer than their merged document. It cannot see a set tha
 but never indexed; a dry run of that set can.
 
 Tick **dry_run** (`-f dry_run=true`) to see whether the set differs from what is live without
-changing the index. It works in every mode.
+changing the index. It works in every mode. A dry run skips only the index write: it still
+merges, and if a merged document changed it commits that document and pushes it to `main`.
 
 A run fails, and says why, when the index is write-blocked, when more than one document
 claims the set, or when the document it fetched is not the one it merged. A failure before the
@@ -153,6 +154,16 @@ Index updated documents from the ./sets/ directory (updated+[set name].json)
 
 ```
 find . -name "*updated_*.json" -type f | xargs -I{} sh -c 'echo "$1" "./$(basename ${1%.*}).${1##*.}"' -- {} | xargs -n 2 -P 8 sh -c 'curl -XPOST http://ES_NODE:9200/[INDEX]/_doc -H "Content-Type: application/json" -d @"$0"'
+```
+
+That command indexes every merged document in the repository, including any set that was
+unpublished with the **delete** mode, since unpublishing leaves a set's files in place. Before
+switching the alias, list the sets the new index holds that the current one does not, and
+remove from the new index each one that should stay unpublished:
+
+```
+for i in dpla_pss [INDEX]; do curl -s "http://[ES_NODE]:9200/$i/_search?size=10000&_source=@id" | jq -r '.hits.hits[]._source["@id"]' | sort > $i.ids; done
+comm -13 dpla_pss.ids [INDEX].ids
 ```
 
 Flop the alias to the new index
