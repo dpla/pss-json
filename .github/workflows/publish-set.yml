@@ -87,6 +87,8 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
         with:
           ref: main
+          # All of main's history, for the commit count that orders publishes.
+          fetch-depth: 0
 
       - name: Merge
         env:
@@ -155,10 +157,13 @@ jobs:
 
           echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
           echo "sha256=$(sha256sum "$MERGED" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          # Merge jobs run one at a time and each starts from main as it then
-          # is, so the time this one ran orders its document against any other
-          # run's. The index job uses it to refuse a stale write.
-          echo "order=$(date +%s)" >> "$GITHUB_OUTPUT"
+          # How many commits main holds at the one being published. Merge jobs
+          # run one at a time, each from main as it then is, so a later run can
+          # never get a smaller number, and two runs get the same number only
+          # for the same commit, which is the same document. The index job uses
+          # it to refuse a stale write. A runner's clock would not do: clocks
+          # on different runners are not guaranteed to agree.
+          echo "order=$(git rev-list --count HEAD)" >> "$GITHUB_OUTPUT"
 
   index:
     name: Index
@@ -391,17 +396,26 @@ jobs:
              ],
              executionTimeout: ["300"]}')
 
-          if ! CMD_ID=$(aws ssm send-command \
+          # From here the command may be running: a send whose answer never
+          # arrives can still have been accepted. Only an exit code that means
+          # nothing was started takes that back: 2 and 252 (the CLI rejected
+          # the command line), 253 (its environment or configuration is invalid)
+          # and 254 (AWS answered with an error). Anything else, 255 included,
+          # leaves it unknown.
+          DISPATCHED=true
+          SEND_RC=0
+          CMD_ID=$(aws ssm send-command \
               --instance-ids "$BRIDGE_INSTANCE_ID" \
               --document-name AWS-RunShellScript \
               --comment "Publish PSS set $SLUG" \
               --timeout-seconds 60 \
               --parameters "$PARAMS" \
-              --query 'Command.CommandId' --output text); then
-            echo "::error::Could not send the SSM command."
+              --query 'Command.CommandId' --output text) || SEND_RC=$?
+          if [[ $SEND_RC -ne 0 ]]; then
+            case $SEND_RC in 2|252|253|254) DISPATCHED=false ;; esac
+            echo "::error::Could not send the SSM command (aws exited $SEND_RC)."
             exit 1
           fi
-          DISPATCHED=true
           echo "SSM command: $CMD_ID"
 
           # SSM enforces two limits on the command: 60 seconds to reach the
