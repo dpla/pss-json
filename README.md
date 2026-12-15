@@ -32,7 +32,9 @@ Tick **dry_run** (`-f dry_run=true`) to see whether the set differs from what is
 changing the index.
 
 A run fails, and says why, when the index is write-blocked, when more than one document
-claims the set, or when the document it fetched is not the one it merged.
+claims the set, or when the document it fetched is not the one it merged. A failure before the
+write says the set was not published. A failure after it, or one where the outcome is unknown,
+says so instead and asks for a dry run, which shows whether the index matches the repository.
 
 ### Setup
 

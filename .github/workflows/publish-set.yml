@@ -43,10 +43,13 @@ on:
         type: string
 
 # One publish at a time: two runs must not push to main, or write the same
-# document, at once. Queued runs wait rather than cancel.
+# document, at once. Runs wait their turn, and `queue: max` keeps all of them
+# waiting: the default holds only one pending run per group, so a third
+# request would cancel the second.
 concurrency:
   group: publish-set
   cancel-in-progress: false
+  queue: max
 
 permissions: {}
 
@@ -77,7 +80,12 @@ jobs:
             exit 1
           fi
 
+      # main as it is now, not as it was when this run was requested: a run
+      # that waited behind another must build on the commit that one pushed,
+      # or its own push is rejected.
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+        with:
+          ref: main
 
       - name: Merge
         env:
@@ -180,6 +188,17 @@ jobs:
             ALIAS = "dpla_pss"
             SET_ID = "https://dp.la/primary-source-sets/sets/" + slug
 
+            class HttpFailure(SystemExit):
+                def __init__(self, message, status):
+                    SystemExit.__init__(self, message)
+                    self.status = status
+
+            def unconfirmed(message):
+                # Exit 3: the index may have changed. The workflow reports
+                # that differently from a failure that wrote nothing.
+                sys.stderr.write(str(message) + "\n")
+                sys.exit(3)
+
             def call(method, url, body=None):
                 data = None if body is None else body if isinstance(body, bytes) else json.dumps(body).encode()
                 req = urllib.request.Request(url, data=data, method=method,
@@ -188,8 +207,8 @@ jobs:
                     with urllib.request.urlopen(req, timeout=20) as resp:
                         return resp.read()
                 except urllib.error.HTTPError as e:
-                    sys.exit("%s %s -> HTTP %s: %s" % (method, url.replace(es, "<es>"), e.code,
-                                                        e.read().decode("utf-8", "replace")[:600]))
+                    raise HttpFailure("%s %s -> HTTP %s: %s" % (method, url.replace(es, "<es>"), e.code,
+                                                                 e.read().decode("utf-8", "replace")[:600]), e.code)
 
             def es_json(method, path, body=None):
                 return json.loads(call(method, es + path, body))
@@ -216,12 +235,16 @@ jobs:
             # query that silently matches nothing would have this create a
             # duplicate, so "not found" has to be a positive finding.
             found = es_json("POST", "/%s/_search" % index,
-                            {"size": 10000, "_source": ["@id"], "query": {"match_all": {}}})
+                            {"size": 10000, "_source": ["@id"], "track_total_hits": True,
+                             "query": {"match_all": {}}})
             shards = found.get("_shards", {})
             total = found["hits"]["total"]
+            # A total that is only a lower bound ("gte") proves nothing about
+            # having read every set.
+            exact = not isinstance(total, dict) or total.get("relation") == "eq"
             total = total["value"] if isinstance(total, dict) else total
             hits = found["hits"]["hits"]
-            if found.get("timed_out") or shards.get("failed", 0) or len(hits) != total:
+            if found.get("timed_out") or shards.get("failed", 0) or not exact or len(hits) != total:
                 sys.exit("Could not read every set from %s (timed_out=%s, shards failed=%s, "
                          "read %d of %d); refusing to guess whether %s exists."
                          % (index, found.get("timed_out"), shards.get("failed"), len(hits), total, slug))
@@ -250,22 +273,39 @@ jobs:
                     sys.exit("%s is write-blocked (%s). Check disk space with _cat/allocation, "
                              "then clear the block by hand and run this again." % (index, key))
 
-            if doc_id:
-                written = es_json("PUT", "/%s/_doc/%s?refresh=true" % (index, doc_id), raw)
-            else:
-                written = es_json("POST", "/%s/_doc?refresh=true" % index, raw)
             expected = "updated" if doc_id else "created"
-            if written.get("result") != expected or written.get("_shards", {}).get("failed", 0):
-                sys.exit("Unexpected response to the write: %s" % json.dumps(written))
+            try:
+                if doc_id:
+                    written = es_json("PUT", "/%s/_doc/%s?refresh=true" % (index, doc_id), raw)
+                else:
+                    written = es_json("POST", "/%s/_doc?refresh=true" % index, raw)
+            except HttpFailure as e:
+                # A 4xx is Elasticsearch refusing the write: nothing changed.
+                # A 5xx can follow a write that partly happened.
+                if e.status < 500:
+                    raise
+                unconfirmed(e.code)
+            except Exception as e:
+                # A timeout or a dropped connection: the request may have landed.
+                unconfirmed("The write request did not complete: %r" % (e,))
 
-            # Read it back, and count: one more set for a create, the same for an update.
-            doc_id = written["_id"]
-            if es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"] != doc:
-                sys.exit("Wrote %s/%s but it does not read back as the committed document." % (index, doc_id))
-            count = es_json("GET", "/%s/_count" % index)["count"]
-            want = total + (0 if expected == "updated" else 1)
-            if count != want:
-                sys.exit("%s now holds %d sets; expected %d." % (index, count, want))
+            # The index has changed. Anything that goes wrong from here is a
+            # failure to confirm the write, not a failure to make it.
+            try:
+                if written.get("result") != expected or written.get("_shards", {}).get("failed", 0):
+                    sys.exit("Unexpected response to the write: %s" % json.dumps(written))
+                # Read it back, and count: one more set for a create, the same for an update.
+                doc_id = written["_id"]
+                if es_json("GET", "/%s/_doc/%s" % (index, doc_id))["_source"] != doc:
+                    sys.exit("Wrote %s/%s but it does not read back as the committed document." % (index, doc_id))
+                count = es_json("GET", "/%s/_count" % index)["count"]
+                want = total + (0 if expected == "updated" else 1)
+                if count != want:
+                    sys.exit("%s now holds %d sets; expected %d." % (index, count, want))
+            except SystemExit as e:
+                unconfirmed(e.code)
+            except Exception as e:
+                unconfirmed("Could not check the write: %r" % (e,))
             print(json.dumps({"result": expected, "index": index, "id": doc_id, "sets": count}))
         run: |
           set -euo pipefail
@@ -297,6 +337,7 @@ jobs:
               --instance-ids "$BRIDGE_INSTANCE_ID" \
               --document-name AWS-RunShellScript \
               --comment "Publish PSS set $SLUG" \
+              --timeout-seconds 60 \
               --parameters "$PARAMS" \
               --query 'Command.CommandId' --output text); then
             echo "::error::Could not send the SSM command."
@@ -304,12 +345,14 @@ jobs:
           fi
           echo "SSM command: $CMD_ID"
 
-          # executionTimeout (above) is what SSM enforces on the host: five
-          # minutes, where the script's own HTTP timeouts add up to under three.
-          # This wait is bounded by the clock and outlasts it, so it always ends
-          # on a status SSM has settled, never on a command that is still
-          # running and may yet write.
-          DEADLINE=$(( $(date +%s) + 420 ))
+          # SSM enforces two limits on the command: 60 seconds to reach the
+          # host (--timeout-seconds; the default is an hour, during which an
+          # undelivered command could still start) and five minutes to run
+          # (executionTimeout; the script's own HTTP timeouts add up to under
+          # three). This wait is bounded by the clock and outlasts both, so it
+          # ends on a status SSM has settled, not on a command that may yet
+          # start or write.
+          DEADLINE=$(( $(date +%s) + 60 + 300 + 60 ))
           while :; do
             sleep 3
             # The invocation is not readable for the first second or two.
@@ -335,10 +378,22 @@ jobs:
           [[ -n "$ERR" ]] && echo "$ERR"
 
           if [[ "$STATUS" != "Success" ]]; then
-            echo "::error::Indexing ended with status $STATUS: ${ERR:-no error output}"
+            # Only two failures are known to have left the index alone: the
+            # script stopping before its write (any exit code but 3), and the
+            # command never reaching the host. Everything else, including a
+            # run SSM cut off or one still unsettled, may have written.
+            CODE=$(jq -r '.ResponseCode' <<<"$INVOCATION")
+            DETAILS=$(jq -r '.StatusDetails' <<<"$INVOCATION")
+            if [[ "$STATUS" == "Failed" && "$DETAILS" == "Failed" && "$CODE" != "3" ]] \
+               || [[ "$DETAILS" == "DeliveryTimedOut" || "$DETAILS" == "Undeliverable" ]]; then
+              HEADLINE=":x: \`$SLUG\` was **not** published ($DETAILS). The index was not changed."
+            else
+              HEADLINE=":warning: Could not confirm whether \`$SLUG\` was published ($DETAILS). The index may have changed. Run this workflow again with **dry_run** ticked: it reports whether the index matches the repository."
+            fi
+            echo "::error::Indexing ended with status $STATUS ($DETAILS): ${ERR:-no error output}"
             {
               echo "### Index"
-              echo ":x: \`$SLUG\` was **not** published ($STATUS)."
+              echo "$HEADLINE"
               echo
               echo '```'
               echo "${ERR:-no error output}"
