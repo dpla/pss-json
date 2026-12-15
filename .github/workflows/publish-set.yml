@@ -63,6 +63,7 @@ jobs:
     outputs:
       commit: ${{ steps.commit.outputs.commit }}
       sha256: ${{ steps.commit.outputs.sha256 }}
+      order: ${{ steps.commit.outputs.order }}
     steps:
       - name: Enforce main branch
         run: |
@@ -154,6 +155,10 @@ jobs:
 
           echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
           echo "sha256=$(sha256sum "$MERGED" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          # Merge jobs run one at a time and each starts from main as it then
+          # is, so the time this one ran orders its document against any other
+          # run's. The index job uses it to refuse a stale write.
+          echo "order=$(date +%s)" >> "$GITHUB_OUTPUT"
 
   index:
     name: Index
@@ -179,13 +184,16 @@ jobs:
           REQUESTER: ${{ inputs.requester }}
           COMMIT: ${{ needs.merge.outputs.commit }}
           SHA256: ${{ needs.merge.outputs.sha256 }}
+          ORDER: ${{ needs.merge.outputs.order }}
           # Runs on the bridge host, which can reach Elasticsearch. Standard
           # library only, and nothing newer than Python 3.6.
           REMOTE_SCRIPT: |
-            import hashlib, json, sys, urllib.error, urllib.request
+            import hashlib, json, os, sys, urllib.error, urllib.request
 
-            es, repo, slug, commit, sha256, dry_run = sys.argv[1:7]
+            es, repo, slug, commit, sha256, dry_run, order = sys.argv[1:8]
             dry_run = dry_run == "true"
+            order = int(order)
+            STATE = os.environ.get("PSS_PUBLISH_STATE", "/run/pss-publish.state")
             ALIAS = "dpla_pss"
             SET_ID = "https://dp.la/primary-source-sets/sets/" + slug
 
@@ -223,6 +231,26 @@ jobs:
             doc = json.loads(raw)
             if doc.get("@id") != SET_ID:
                 sys.exit("Document @id is %r, expected %r." % (doc.get("@id"), SET_ID))
+
+            # The lock this runs under keeps two commands from overlapping, but
+            # not from arriving out of order: a command from a cancelled job can
+            # be delivered after a later publish of the same set has finished,
+            # and would put the older document back. Each publish records its
+            # place in the order here before it looks at the index, and one that
+            # finds a later publish already recorded stops.
+            if not dry_run:
+                try:
+                    with open(STATE) as f:
+                        state = json.load(f)
+                except (IOError, ValueError):
+                    state = {}
+                if state.get(slug, 0) > order:
+                    sys.exit("A later publish of %s has already run on this host, so this one is "
+                             "out of date and was not applied." % slug)
+                state[slug] = order
+                with open(STATE + ".tmp", "w") as f:
+                    json.dump(state, f)
+                os.rename(STATE + ".tmp", STATE)
 
             # The one index behind the alias the API reads.
             indices = list(es_json("GET", "/_alias/" + ALIAS))
@@ -331,7 +359,7 @@ jobs:
           }
           trap on_exit EXIT
 
-          for name in BRIDGE_INSTANCE_ID ES_URL COMMIT SHA256; do
+          for name in BRIDGE_INSTANCE_ID ES_URL COMMIT SHA256 ORDER; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::$name is empty. Check the repository secrets and the merge job's outputs."
               exit 1
@@ -344,6 +372,7 @@ jobs:
           # so the later one always writes last, and two cannot both decide a
           # new set needs creating. If the lock cannot be had in time flock
           # exits 1 without running the script, which reads as "not published".
+          # The script itself refuses a write that arrives after a later one.
           #
           # The script travels base64-encoded so that no quoting layer between
           # here and the host's shell can alter it. Every argument is either
@@ -352,13 +381,13 @@ jobs:
           PARAMS=$(jq -n \
             --arg script "$(printf '%s' "$REMOTE_SCRIPT" | base64 -w0)" \
             --arg es "$ES_URL" --arg repo "$GITHUB_REPOSITORY" --arg slug "$SLUG" \
-            --arg commit "$COMMIT" --arg sha256 "$SHA256" --arg dry "$DRY_RUN" \
+            --arg commit "$COMMIT" --arg sha256 "$SHA256" --arg dry "$DRY_RUN" --arg order "$ORDER" \
             '{commands: [
                "set -eu",
                "f=$(mktemp /tmp/pss-publish.XXXXXX)",
                "trap \"rm -f $f\" EXIT",
                ("echo " + ($script | @sh) + " | base64 -d > $f"),
-               ("flock -w 200 /run/pss-publish.lock python3 $f " + ([$es, $repo, $slug, $commit, $sha256, $dry] | @sh))
+               ("flock -w 200 /run/pss-publish.lock python3 $f " + ([$es, $repo, $slug, $commit, $sha256, $dry, $order] | @sh))
              ],
              executionTimeout: ["300"]}')
 
