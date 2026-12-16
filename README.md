@@ -312,3 +312,106 @@ set's `hasPart`, so the merged document carries `hasPart[].dplaItemId` for every
 
 The citation text still names the item's URL. That is editorial prose for readers; `dplaItemId`
 is the value programs should use.
+
+## Vocabularies and shared values
+
+Lists that sets choose from are stored once, in `vocabularies/`, and sets and guides refer to
+their entries. `pss-merge.py` writes each reference out in full, so the merged document, the API
+and dp.la see the same shape as before, plus each entry's `identifier`.
+
+| File | Entry fields | Referred to from |
+|---|---|---|
+| `vocabularies/subjects.json` | `id`, `name` | `set.json` `about` |
+| `vocabularies/time-periods.json` | `id`, `name`, `sameAs` (the era's NCHS standards page) | `set.json` `about` |
+| `vocabularies/common-core.json` | `id` (the standard's code), `description` | `set.json` `educationalAlignment` |
+| `vocabularies/authors.json` | `id`, `name`, `affiliation` | `set.json` and `guide.json` `author` |
+
+Each file is in display order: subjects in dp.la's menu order, time periods oldest first. Subject
+and time-period ids are dp.la's filter slugs (`/primary-source-sets?subject=us-history`); an
+author's id is a slug of the name (lower case, runs of other characters as one `-`).
+
+- **An `id` never changes once published**, even when a name is corrected: links and filters
+  use it.
+- To add an entry, append it with a new `id`, unique in its file and, for subjects and time
+  periods, across both files.
+- Every field in the table is required. The merge stops on a missing field, a repeated id or an
+  id shared by a subject and a time period.
+
+### References
+
+A reference is an object with the entry's id:
+
+```json
+"about": [{"identifier": "us-history"}, {"identifier": "civil-war-and-reconstruction-1850-1877"}],
+"author": [{"identifier": "franky-abbott"}],
+"educationalAlignment": [{"identifier": "CCSS.ELA-Literacy.RH.6-8.7"}]
+```
+
+Subjects and time periods share `about`. Any entry with an `identifier` is a reference; other
+keys stored beside it are ignored, and the vocabulary's values are published. A reference to an id
+that is in no vocabulary stops the merge, and so the publish run, with an error naming the file.
+
+**Transitional:** the older shape, a full copy of the entry with no `identifier`, is still
+accepted until the hub portal writes references. An `about` term is matched by its
+`disambiguatingDescription` and `name`, an author by `name`, a standard by `targetName`. A
+matched copy is published like a reference. A copy that matches nothing is published as stored
+and listed in the run summary ("Not in a vocabulary, so published as stored"), so a typo shows up
+instead of creating a new term.
+
+What a reference becomes in the merged document:
+
+| Reference | Published as |
+|---|---|
+| subject | `{"@type": "Thing", "disambiguatingDescription": "Subject", "name", "identifier"}` |
+| time period | as a subject, with `"disambiguatingDescription": "Time Period"` and `sameAs` |
+| author | `{"@type": "Person", "name", "affiliation": {"@type": "Organization", "name"}, "identifier"}` |
+| standard | `{"@type": "AlignmentObject", "alignmentType": "requires", "educationalFramework": "Common Core State Standards", "targetName", "targetUrl", "targetDescription", "identifier"}` |
+
+A standard's `targetUrl` is derived from its code: `CCSS.ELA-Literacy.RH.6-8.7` gives
+`ccss:ELA-Literacy/RH/6-8/7/`.
+
+### Values every set shares
+
+`set-defaults.json` holds the values that are the same for every set. The merge applies each one
+to a set that has no value of its own; a set's own value wins. Two of them are not published as
+stored:
+
+- `accessbilityFeature` is misspelled on purpose: the API reads that key.
+- The age range is stored as
+  `"audience": {"@type": "PeopleAudience", "suggestedMinAge": 11, "suggestedMaxAge": 18}` and
+  published as `typicalAgeRange`, `"11-18"`. A set's own `typicalAgeRange` string, in the older
+  shape, is kept as it is.
+
+### Generated, never stored
+
+The merge works these out each time, and ignores any stored copy:
+
+- A set's `isRelatedTo` (see [Related sets](#related-sets)).
+- A source's `isRelatedTo`: the other sources in its set, in the set's order, each with `@id`,
+  `name`, `thumbnailUrl` and `repImageUrl` from its source file.
+- A source's and the guide's `isPartOf`: the set's `@id`, `@type` and `name`.
+
+### Writing sets and guides
+
+What a `set.json` holds:
+
+```json
+{
+  "@context": { "...": "as today" },
+  "@id": "https://dp.la/primary-source-sets/sets/<slug>",
+  "name": "...", "description": "...",
+  "dateCreated": "...", "dateModified": "...", "dct:created": "...", "dct:modified": "...",
+  "thumbnailUrl": "...", "repImageUrl": "...",
+  "about": [{"identifier": "us-history"}, {"identifier": "civil-war-and-reconstruction-1850-1877"}],
+  "author": [{"identifier": "franky-abbott"}],
+  "educationalAlignment": [{"identifier": "CCSS.ELA-Literacy.RH.6-8.7"}],
+  "hasPart": [ "...sources, guide, Overview and Resources, as today" ]
+}
+```
+
+- Leave out the values in `set-defaults.json`. Write `audience` only for a set whose age range
+  differs from the default.
+- A `guide.json` holds `author` as references, and no `isPartOf`.
+- A source file holds no `isRelatedTo` and no `isPartOf`.
+- Offer only ids that are in the vocabulary files: an unknown id fails the publish run for every
+  set, not just the one edited.
