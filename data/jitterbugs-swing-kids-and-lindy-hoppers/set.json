@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/jitterbugs-swing-kids-and-lindy-hoppers",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "Jitterbugs, Swing Kids, and Lindy Hoppers",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/jitterbugs-swing-kids-lindy-hoppers_08_b27acdd210e9ed661f529e5f2c515da1-sm.jpg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/jitterbugs-swing-kids-lindy-hoppers_08_b27acdd210e9ed661f529e5f2c515da1-sm_rep.jpg",
@@ -28,35 +26,13 @@
   "dateModified": "2020-07-22",
   "dct:modified": "2020-07-22",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "The Great Depression and World War II (1929-1945)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-8"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Arts"
-        }
-    ],
+    {"identifier": "the-great-depression-and-world-war-ii-1929-1945"},
+    {"identifier": "arts"}
+  ],
     "description": "This collection uses primary sources to explore the cultural impact of swing dancing.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "New York City Department of Education/New York City School Library System"
-            },
-          "name": "Melissa Jacobs"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "melissa-jacobs"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-exploring-swing-dancing",
@@ -203,107 +179,17 @@
         "text": "Swing dancing refers to a group of social dances developed in the 1920s and ’30s and influenced by African American communities as well as the jazz and blues movements. Swing dancing is comprised of various forms of dances that include the Balboa, Collegiate Shag, Lindy Hop and Lindy Charleston. These dances were particularly popular with youth groups who were oftentimes referred to as jitterbugs, Swing Kids, and Lindy Hoppers. During the Great Depression and World War II, swing dancing provided a recreational outlet and morale booster in large social gatherings, exclusive clubs, juke joints and competitive dance events. \r\n"
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

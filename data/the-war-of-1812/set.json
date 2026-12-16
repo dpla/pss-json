@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/the-war-of-1812",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "The War of 1812",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/war-of-1812_06_583c0b101b9d669db262b7f9cdef8f8d_sm.jpg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/war-of-1812_06_583c0b101b9d669db262b7f9cdef8f8d_rep.jpg",
@@ -28,35 +26,13 @@
   "dateModified": "2018-03-29",
   "dct:modified": "2018-03-29",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "US History"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "Expansion and Reform (1801-1861)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-4"
-        }
-    ],
+    {"identifier": "us-history"},
+    {"identifier": "expansion-and-reform-1801-1861"}
+  ],
     "description": "This collection uses primary sources to explore the War of 1812.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "Scott County High School, Georgetown, Kentucky"
-            },
-          "name": "James Walsh"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "james-walsh"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-exploring-the-war-of-1812",
@@ -255,107 +231,17 @@
         "text": "The War of 1812, a war between the United States and Great Britain, took place between 1812 and 1814. Ending effectively in a draw with relatively few casualties, the war is sometimes barely mentioned in US history courses and sometimes omitted from British history courses. However, in many ways, this conflict formally established independence from Great Britain for the United States. It is celebrated as the origin of Canada’s nationhood. For many Native American nations, it marked an end to thousands of years of sovereign habitation of the North American continent east of the Mississippi. With its causes rooted in trade disputes and internal conflicts, its epic battles remembered in poems and song, and its outcome resulting in a new American nationalism, the War of 1812 holds many compelling storylines. These include conflicts in the West, relationships between Native Americans and white Americans, and pivotal battles of Baltimore and New Orleans. With the sources in this set, together with prior knowledge, students can fill in the timeline of this crucial war and begin to answer the question, “Why do we care about the War of 1812?”"
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

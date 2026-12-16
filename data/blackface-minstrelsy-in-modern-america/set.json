@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/blackface-minstrelsy-in-modern-america",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "Blackface Minstrelsy in Modern America",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/blackface-minstrelsy_02a_6b319b219a0d09312025c5ada0bc4321_sm.jpg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/blackface-minstrelsy_02a_6b319b219a0d09312025c5ada0bc4321_rep.jpg",
@@ -28,51 +26,16 @@
   "dateModified": "2020-03-24",
   "dct:modified": "2020-03-24",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "US History"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "The Development of the Industrial United States (1870-1900)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-6"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "The Emergence of Modern America (1890-1930)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-7"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Arts"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "African Americans"
-        }
-    ],
+    {"identifier": "us-history"},
+    {"identifier": "the-development-of-the-industrial-united-states-1870-1900"},
+    {"identifier": "the-emergence-of-modern-america-1890-1930"},
+    {"identifier": "arts"},
+    {"identifier": "african-american-experience"}
+  ],
     "description": "This collection uses primary sources to explore blackface minstrelsy in modern America.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "New York City Department of Education"
-            },
-          "name": "Lakisha Odlum"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "lakisha-odlum"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-exploring-blackface-minstrelsy-in-modern-america",
@@ -284,107 +247,17 @@
         "text": "Blackface minstrelsy was a popular nineteenth-to-early-twentieth-century American musical and theatrical art form. Although the genre began during slavery, the primary sources in this set reflect blackface minstrelsy after the American Civil War. During this era the South was at its most vulnerable point. African Americans were trying to make sense of their new found freedom and the racial violence inflicted upon them, while white Southerners were dealing with living in a newly integrated society and the financial burden of redeveloping the South’s economy without slave labor. Many white Southerners were nostalgic for the “good old days,” and used various forms of artistic expression to convey their dissatisfaction with their new way of life. \r\n\r\nNineteenth-century writers such as Joel Chandler Harris and Thomas Nelson Page developed the Plantation Tradition, a genre of writing that glamorized the relationship between whites and blacks during slavery, and represented African Americans in demeaning ways. This genre emphasized the inability of African Americans to use their freedom “responsibly.” A similar aesthetic was adopted in the musical-theater industry through the minstrel-show genre. Minstrel shows were elaborate musical and sketch performances that consisted of white actors dressed in “blackface,” who would use comedy and music to imitate and mock African American vernacular and experiences—both on the plantation and in post-emancipation society. African American actors also performed in minstrel shows, sometimes wearing blackface. Bert Williams became the most famous African American minstrel artist, and his controversial career is a reflection of the complexities of the African American experience during this era. \r\n\r\nBy the beginning of the twentieth century, blackface minstrelsy had lost its momentum, but its impact could be seen globally. As historian and scholar Eric Lott suggests, blackface minstrelsy “rationalized racial oppression.” The most powerful aspect of the genre was its ability to shape the way the world viewed African Americans. Stereotypes of African Americans as lazy, ignorant, and dependent on white Americans were perpetuated through blackface minstrelsy and are still the root of much racial violence and inequality in the twenty-first century. "
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

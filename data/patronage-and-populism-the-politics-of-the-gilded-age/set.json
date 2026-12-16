@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/patronage-and-populism-the-politics-of-the-gilded-age",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "Patronage and Populism: The Politics of the Gilded Age",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/patronage-populism-politics-gilded-age_03a_7f1ec4fd8b805005399b7715629560c5_sm.jpg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/patronage-populism-politics-gilded-age_03a_7f1ec4fd8b805005399b7715629560c5_rep.jpg",
@@ -28,40 +26,14 @@
   "dateModified": "2017-09-14",
   "dct:modified": "2017-09-14",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "US History"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "The Development of the Industrial United States (1870-1900)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-6"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Law and Government"
-        }
-    ],
+    {"identifier": "us-history"},
+    {"identifier": "the-development-of-the-industrial-united-states-1870-1900"},
+    {"identifier": "law-government"}
+  ],
     "description": "This collection uses primary sources to explore the politics of the Gilded Age.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "Ripley High School, West Virginia"
-            },
-          "name": "Adena Barnette"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "adena-barnette"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-title-exploring-the-politics-of-the-gilded-age",
@@ -273,107 +245,17 @@
         "text": "The term “Gilded Age” was coined by Mark Twain in his 1873 book, *The Gilded Age: A Tale for Today*. Twain’s phrase uses the practice of gilding, in which a thin sheet of gold leaf is laid over plain metal, as a metaphor to describe how major societal and political problems were hidden with a veneer of respectability during the post-Civil War era. In the Gilded Age, corruption and graft permeated every level of American politics. Campaigns promised patronage and civil service positions in order to win elections and access to infrastructure benefitted corporations over small-scale farmers. \r\n\r\nThis corruption met various forms of resistance. Backlash to self-serving Gilded Age politicians led to the arrest of New York Democratic Party Boss William Tweed, who controlled votes and appointments. A decade later, Charles Guiteau murdered President James Garfield; Guiteau believed the President owed him a government job as recompense for unsolicited political campaign work. The National Grange of the Order of Patrons of Husbandry and the Populist Party both rose to national prominence for their fight against railroad conglomerates’ preferential treatment of business allies. Both groups also pushed for bimetallism—backing American currency with both gold and silver—and wanted to put more paper money into circulation. \r\n\r\nOne of the most active critics of Gilded Age politics was Thomas Nast, a New York political cartoonist best known for creating the elephant and donkey as symbols for the Republican and Democratic parties. Nast’s cartoons spurred citizens’ opposition to corruption throughout the era. By the late 1890s, American politics had moved toward the ideals of Progressivism, which sought to protect social welfare, encourage productivity, ensure morality, and generate economic reform by reinterpreting the United States Constitution as an organic or alterable document."
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

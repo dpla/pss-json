@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/the-american-indian-movement-1968-1978",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "The American Indian Movement, 1968-1978",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/american-indian-movement_11_325c1ddc8cbe334a62d16eb6e9eb2a06_sm.jpeg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/american-indian-movement_11_325c1ddc8cbe334a62d16eb6e9eb2a06_rep.jpeg",
@@ -28,45 +26,15 @@
   "dateModified": "2020-07-22",
   "dct:modified": "2020-07-22",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "US History"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "Postwar United States (1945 to early 1970s)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-9"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Social Movements"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Native Americans"
-        }
-    ],
+    {"identifier": "us-history"},
+    {"identifier": "postwar-united-states-1945-to-early-1970s"},
+    {"identifier": "cultural-movements"},
+    {"identifier": "native-americans"}
+  ],
     "description": "This collection uses primary sources to explore the American Indian Movement between 1968 and 1978.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "Digital Public Library of America"
-            },
-          "name": "Franky Abbott"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "franky-abbott"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-exploring-the-american-indian-movement",
@@ -255,107 +223,17 @@
         "text": "Founded in July 1968 in Minneapolis, Minnesota, the American Indian Movement (AIM) is an American Indian advocacy group organized to address issues related to sovereignty, leadership, and treaties. Particularly in its early years, AIM also protested racism and civil rights violations against Native Americans. During the 1950s, increasing numbers of American Indians had been forced to move away from reservations and tribal culture because of federal Indian termination policies intended to assimilate them into mainstream American culture. Founders of AIM included Mary Jane Wilson, Dennis Banks, Vernon Bellecourt, Clyde Bellecourt, and George Mitchell, while other activists like Russell Means worked with the organization prominently in the 1970s. \r\n\r\nAIM staged a number of protest actions on historically significant sites of injustice and violence perpetrated by the federal government against Native Americans. These protests included the occupation of Alcatraz Island in 1970, protests at the federal Bureau of Indian Affairs in 1972, the occupation of Wounded Knee on the Pine Ridge Reservation in 1973, and the Longest Walk spiritual march from Alcatraz to Washington, DC to support tribal sovereignty and bring attention to anti-Indian legislation in 1978. AIM continues its work to the present day, speaking out against injustices and working to improve conditions for Native Americans. This primary source set uses documents, photographs, videos, and news stories to tell the story of the first decade of the American Indian Movement."
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

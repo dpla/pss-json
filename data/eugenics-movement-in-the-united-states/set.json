@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/eugenics-movement-in-the-united-states",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "Eugenics Movement in the United States",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/eugenics-movement_07_98d5269ca48d28016373414a5c1b4882_sm.jpg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/eugenics-movement_07_98d5269ca48d28016373414a5c1b4882_rep.jpg",
@@ -28,45 +26,15 @@
   "dateModified": "2020-07-22",
   "dct:modified": "2020-07-22",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "US History"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Science and Technology"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "The Emergence of Modern America (1890-1930)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-7"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Social Movements"
-        }
-    ],
+    {"identifier": "us-history"},
+    {"identifier": "science-and-technology"},
+    {"identifier": "the-emergence-of-modern-america-1890-1930"},
+    {"identifier": "cultural-movements"}
+  ],
     "description": "This collection uses primary sources to explore the eugenics movement and its impact in the United States.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "North Carolina School of Science and Mathematics, Durham, North Carolina"
-            },
-          "name": "Jamie Lathan"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "jamie-lathan"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-exploring-the-eugenics-movement-in-the-united-states",
@@ -265,107 +233,17 @@
         "text": "In 1883, Sir Francis Galton, a nineteenth-century English social scientist, statistician, and psychologist, coined the term “eugenics” from the Greek word *eugenes*, meaning well-born. The practice of eugenics aims to improve the genetic quality of a human population through selective breeding—encouraging reproduction for the “strongest” humans while discouraging reproduction for the “weakest” humans. Cultural, social, and scientific ideas of the late nineteenth-century informed how eugenicists identified desirable and undesirable genetic traits. According to these eugenicists, the “strongest” humans were typically white (from northern and western Europe), healthy, and wealthy. The “weakest” humans were typically non-white (or white from southern and eastern Europe), poor, physically or mentally disabled, or considered criminally or sexually “deviant.”\r\n\r\nIn the late nineteenth and early twentieth-century United States, eugenics programs received widespread public support. They took two approaches: positive and negative eugenics. Positive eugenics encouraged healthy people perceived to have above-average intelligence to reproduce. Negative eugenics, the predominant form in the US, discouraged reproduction and advocated sterilization for those perceived to have undesirable traits. Sterilization is a permanent method of birth control that uses surgical procedures to eliminate an individual’s ability to reproduce. In negative eugenics programs, sterilization was often performed involuntarily on patients, sometimes without the patient’s knowledge of the consequences.\r\n\r\nEugenics programs were supported by legislation, court rulings, and powerful promoters. An early advocate of eugenics, Harry H. Laughlin, Director of the Eugenics Record Office at Cold Spring Harbor, New York, supported compulsory state sterilization laws and significantly shaped negative eugenics legislative policy in the United States. Margaret Sanger, a strong advocate for women’s reproductive rights, was also a supporter of the eugenics movement. Known as the founder of the Birth Control League that later became Planned Parenthood, Sanger specifically supported the sterilization of those considered mentally unfit. Eugenics programs in states like California and North Carolina sterilized thousands of people and provided models for Nazi Germany’s eugenics work.\r\n\r\nThis primary source set explores the eugenics movement to help readers analyze how racism, sexism, classism, and ableism (discrimination against people with disabilities) influenced eugenics laws and programs in the United States."
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

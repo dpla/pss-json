@@ -17,8 +17,6 @@
     }
   },
   "@id": "https://dp.la/primary-source-sets/sets/aviation",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "Shrinking the World: Pan American Airways in the Postwar Era",
   "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_hero.jpg",
   "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_hero_rep.jpg",
@@ -27,71 +25,19 @@
   "dateModified": "2021-10-14",
   "dct:modified": "2021-10-14",
   "about": [
-    {
-      "@type": "Thing",
-      "disambiguatingDescription": "Subject",
-      "name": "US History"
-    },
-    {
-      "@type": "Thing",
-      "disambiguatingDescription": "Subject",
-      "name": "Science and Technology"
-    },
-    {
-      "@type": "Thing",
-      "disambiguatingDescription": "Time Period",
-      "name": "Postwar United States (1945 to early 1970s)",
-      "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-9"
-    },
-    {
-      "@type": "Thing",
-      "disambiguatingDescription": "Subject",
-      "name": "Labor History"
-    },
-    {
-      "@type": "Thing",
-      "disambiguatingDescription": "Subject",
-      "name": "Women"
-    },
-    {
-      "@type": "Thing",
-      "disambiguatingDescription": "Subject",
-      "name": "Migration"
-    }
+    {"identifier": "us-history"},
+    {"identifier": "science-and-technology"},
+    {"identifier": "postwar-united-states-1945-to-early-1970s"},
+    {"identifier": "labor-history"},
+    {"identifier": "women"},
+    {"identifier": "migration"}
   ],
   "description": "This collection uses primary sources and historical artifacts to explore Pan American World Airways and its intersections with social, political, economic, and cultural history.",
   "author": [
-    {
-      "@type": "Person",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "University of Miami Libraries"
-      },
-      "name": "Gabriella Williams"
-    },
-    {
-      "@type": "Person",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Duke University Libraries"
-      },
-      "name": "Leah Tams"
-    },
-    {
-      "@type": "Person",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Duke University Libraries"
-      },
-      "name": "Joshua Larkin Rowley"
-    }
+    {"identifier": "gabriella-williams"},
+    {"identifier": "leah-tams"},
+    {"identifier": "joshua-larkin-rowley"}
   ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
   "hasPart": [
     {
       "@id": "https://dp.la/primary-source-sets/guides/pan-am-primary-source-set-questions",
@@ -381,107 +327,17 @@
       "text": "By the end of WWII, Pan American World Airways’ infamous fleet of flying boats became rapidly obsolete as the aviation industry transitioned to landplanes and as more runways were built.  Increasing demand for air travel led to continual aeronautical innovations, many of which were established or introduced by Pan Am. Their constant modernization not only transformed commercial aviation, but impacted the world socially, politically, and economically, thereby changing world culture forever. Whereas in its early days, the company had focused on connecting the world through new air routes, their primary goal in later years would be to carry even more people and do it bigger, better, and faster than ever before.  Truly, Pan Am helped “shrink the world.”\r\n\r\nConsequently, the speed of life was moving at a sonic pace: sociopolitical developments impacted airlines, Pan Am in particular, ultimately setting the company on a crash course with insolvency in 1991.  The decades following WWII were tumultuous to say the least, characterized by both rapid economic growth and instability, many technological advances, more foreign wars, and the emergence of social justice movements such as feminism, civil rights, and environmental concerns.\r\n\r\nThis primary source set uses advertisements, cultural artifacts, and archival materials to demonstrate the seemingly symbiotic relationship between commercial aviation and globalization.  As we navigate through these historical artifacts, what observations can be made?  In a world that very much relies on aviation to advance its agenda, what lessons can be gleaned that may still be relevant today?\r\n\r\nReflect on these questions as you review the following source set. For further study, these objects and many other aviation-related materials may all be found in the [Cleared for Takeoff: Explore Commercial Aviation](https://aviation.dp.la/) portal.\r\n"
     }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

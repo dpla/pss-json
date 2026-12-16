@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/pablo-picasso-s-guernica-and-modern-war",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "Pablo Picasso's *Guernica* and Modern War",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/guernica_02_81170b174c68f134ef58431122daa6d1_sm.jpg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/guernica_02_81170b174c68f134ef58431122daa6d1_rep.jpg",
@@ -28,40 +26,14 @@
   "dateModified": "2020-07-20",
   "dct:modified": "2020-07-20",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "The Great Depression and World War II (1929-1945)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-8"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "World History"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "Arts"
-        }
-    ],
+    {"identifier": "the-great-depression-and-world-war-ii-1929-1945"},
+    {"identifier": "world-history"},
+    {"identifier": "arts"}
+  ],
     "description": "This collection uses primary sources to explore Pablo Picasso's painting Guernica, its Spanish Civil War context, and its commentary on modern war.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "Independent Art Historian"
-            },
-          "name": "Virginia B. Spivey"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "virginia-b-spivey"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-exploring-pablo-picasso-s-guernica",
@@ -260,107 +232,17 @@
         "text": "First shown at the 1937 International Exposition in Paris, [*Guernica*](http://www.museoreinasofia.es/sites/default/files/obras/DE00050_0.jpg) stands today as a universal statement against the horror of modern warfare. The painting was the response of the Spanish-born artist Pablo Picasso to the bombing of Guernica, a small Basque town in northern Spain that was destroyed on April 26, 1937, during the Spanish Civil War. \r\n\r\nPicasso initially rejected the invitation to represent his native country in the prestigious exhibition. Spain was embroiled in a bloody Civil War. In 1936, Nationalist forces, supported by the military and groups loyal to the Spanish monarchy, rebelled against a new Republican government, which was founded on the democratic and communist principles of Spain’s working classes. Nationalist General Francisco Franco, who became Spain’s dictator in 1939 until his death in 1975, allied himself with fascist governments in Italy and Germany to take advantage of their powerful industrialized militaries.\r\n\r\nPicasso’s change of heart reflected the international public outcry that followed the bombing of Guernica. The attack was one of the first demonstrations of a full-scale aerial bombardment. Carried out by the German Luftwaffe's Condor Legion and the Italian Aviazione Legionaria, the three-hour raid left the ancient town in ruins and many children among the civilian dead. Guernica served as a frightening show of Germany’s military might and an intentional warning to other nations in the years before World War II.\r\n\r\nPicasso’s painting, however, includes no obvious references to the Guernica bombing or the Spanish Civil War. The mammoth eleven-foot by twenty-five-foot canvas is a synthesis of modern painting styles. Picasso’s compressed pictorial space and fragmented forms are characteristic of Cubism. The heightened emotion and disjointed imagery reflects Surrealism’s interest in the workings of the inner mind, imagined through dreams, or in this case, nightmares. The monochromatic color scheme recalls Cubism, but also the black and white newspapers that broadcast the devastating effects of the bombing around the world. Captured clearly in photographs and newsreels, images of the bombing’s aftermath altered people’s perceptions of modern war, its toll on individuals, and its essential inhumanity."
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }

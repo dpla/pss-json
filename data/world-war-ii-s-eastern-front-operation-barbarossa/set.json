@@ -18,8 +18,6 @@
 }
 ,
   "@id": "https://dp.la/primary-source-sets/sets/world-war-ii-s-eastern-front-operation-barbarossa",
-  "@type": "CreativeWork",
-  "dct:type": "dcmitype:InteractiveResource",
   "name": "World War II’s Eastern Front: Operation Barbarossa",
     "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/eastern-front_07_c3df95885d8d110d22e49382e48ea883_sm.jpg",
     "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/eastern-front_07_c3df95885d8d110d22e49382e48ea883_rep.jpg",
@@ -28,35 +26,13 @@
   "dateModified": "2020-07-21",
   "dct:modified": "2020-07-21",
     "about": [
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Time Period",
-          "name": "The Great Depression and World War II (1929-1945)",
-            "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-8"
-        },
-        {
-          "@type": "Thing",
-            "disambiguatingDescription": "Subject",
-          "name": "World History"
-        }
-    ],
+    {"identifier": "the-great-depression-and-world-war-ii-1929-1945"},
+    {"identifier": "world-history"}
+  ],
     "description": "This collection uses primary sources to explore Operation Barbarossa and World War II on the Eastern Front.",
     "author": [
-        {
-          "@type": "Person",
-            "affiliation": {
-              "@type": "Organization",
-              "name": "Weston Public Schools, Massachusetts"
-            },
-          "name": "Kerry Dunne"
-        }
-    ],
-  "publisher": {
-    "@id": "//dp.la/",
-    "@type": "Organization",
-    "name": "Digital Public Library of America",
-    "email": "info@dp.la"
-  },
+    {"identifier": "kerry-dunne"}
+  ],
   "hasPart": [
         {
           "@id": "https://dp.la/primary-source-sets/guides/teaching-guide-exploring-operation-barbarossa",
@@ -255,107 +231,17 @@
         "text": "In June 1941, German Chancellor Adolf Hitler violated a non-aggression pact with Josef Stalin and launched a massive invasion of the Soviet Union. This offensive, named “Operation Barbarossa,” was motivated by a desire to crush one of Europe’s last holdouts against Nazi domination as well as Hitler’s disdain for communism and the Slavic people. Additionally, Hitler sought to commandeer the Soviet Union’s natural resources, including natural oil and gas and vast agricultural areas of Ukraine that could serve as the Nazi “breadbasket.” \r\n\r\nWith Operation Barbarossa, Germany divided its military resources between combat on the new Eastern Front and existing Western Front. In planning this latest attack, Hitler and his military leadership underestimated both Stalin’s preparedness for war and the will of the Soviet Union to resist Nazi occupation at any price. In response to early Nazi successes in the westernmost Soviet-held territories, the Soviets employed a “scorched earth” approach—burning and destroying any resource, asset, field, or town before it could be seized and drawing the Nazi forces deeper into the Soviet Union with few means to provision their troops. As a result, the Nazi invasion took much longer than anticipated and Hitler’s troops experienced the brutal hardships of combat in the frigid Russian winter.\r\n\r\nThe failed Sieges of Stalingrad and Leningrad proved to be “nails in the coffin” for the Nazi forces because Russian civilians held out without surrender for years and exhausted Nazi efforts to take control of their cities. Germany’s forces were depleted through this unsuccessful attempt to conquer the Soviet Union, with a loss of 775,000 soldiers due in part to harsh winter conditions and lack of food and supplies. However, the Soviets paid a higher price for their hard-fought victory. 800,000 Soviet soldiers died in battle, another six million were wounded or captured, and historians estimate Soviet civilian death totals at an unfathomable fifteen million. Operation Barbarossa still stands today as the largest military engagement in world history. Germany’s defeat by Soviet forces was the single most significant factor in the collapse of the Third Reich and the end of Nazi control of Europe. "
       }
   ],
-  "inLanguage": [
-    {
-      "@id": "http://lexvo.org/id/term/eng/English",
-      "@type": "Language",
-      "name": "English"
-    }
-  ],
-  "learningResourceType": "Source Set",
-  "license": "http://dp.la/info/terms/",
-  "typicalAgeRange": "11-18",
-  "accessbilityFeature": [
-    "captions",
-    "structuralNavigation",
-    "audioControl",
-    "videoControl"
-  ],
-  "accessibilityHazard": [
-    "noFlashingHazard",
-    "motionSimulation",
-    "noSoundHazard"
-  ],
-  "accessibilityControl": [
-    "fullMouseControl"
-  ],
   "educationalAlignment": [
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
-      "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
-      "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
-    },
-    {
-      "@type": "AlignmentObject",
-      "alignmentType": "requires",
-      "educationalFramework": "Common Core State Standards",
-      "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
-      "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
-    }
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.6-8.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.9-10.9"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.7"},
+    {"identifier": "CCSS.ELA-Literacy.RH.11-12.9"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.R.7"},
+    {"identifier": "CCSS.ELA-Literacy.CCRA.W.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.6-8.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.9-10.8"},
+    {"identifier": "CCSS.ELA-Literacy.WHST.11-12.8"}
   ]
 }
