@@ -102,20 +102,21 @@ unmatched = []
 
 
 def expand(doc, field, where):
-    """doc[field] written out in full. An entry with an identifier is a
-    reference, and an unknown one stops the run; the vocabulary's values win
-    over any other keys stored beside it."""
+    """doc[field] written out in full. An entry with an identifier key is a
+    reference, whatever its value, and one naming no entry stops the run; the
+    vocabulary's values win over any other keys stored beside it."""
     out = []
     for entry in doc.get(field, []):
-        ref = entry.get("identifier")
-        if ref is None:
+        if "identifier" in entry:
+            ref = entry["identifier"]
+        else:
             key, ids = OLD_COPY_IDS[field]
             ref = ids.get(key(entry))
             if ref is None:
                 unmatched.append(f"{where}: {json.dumps(entry, ensure_ascii=False)}")
                 out.append(entry)
                 continue
-        if ref not in PUBLISHED[field]:
+        if not isinstance(ref, str) or ref not in PUBLISHED[field]:
             sys.exit(f"{where}: {field} refers to {ref!r}, which no vocabulary has")
         out.append(dict(PUBLISHED[field][ref]))
     doc[field] = out

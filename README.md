@@ -347,9 +347,10 @@ A reference is an object with the entry's id:
 "educationalAlignment": [{"identifier": "CCSS.ELA-Literacy.RH.6-8.7"}]
 ```
 
-Subjects and time periods share `about`. Any entry with an `identifier` is a reference; other
-keys stored beside it are ignored, and the vocabulary's values are published. A reference to an id
-that is in no vocabulary stops the merge, and so the publish run, with an error naming the file.
+Subjects and time periods share `about`. Any entry with an `identifier` key is a reference,
+whatever its value; other keys stored beside it are ignored, and the vocabulary's values are
+published. A reference to an id that is in no vocabulary, including an empty or null one, stops
+the merge, and so the publish run, with an error naming the file.
 
 **Transitional:** the older shape, a full copy of the entry with no `identifier`, is still
 accepted until the hub portal writes references. An `about` term is matched by its
