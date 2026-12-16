@@ -22,32 +22,38 @@
       {
          "@type": "Thing",
          "disambiguatingDescription": "Subject",
+         "identifier": "us-history",
          "name": "US History"
       },
       {
          "@type": "Thing",
          "disambiguatingDescription": "Subject",
+         "identifier": "science-and-technology",
          "name": "Science and Technology"
       },
       {
          "@type": "Thing",
          "disambiguatingDescription": "Time Period",
+         "identifier": "postwar-united-states-1945-to-early-1970s",
          "name": "Postwar United States (1945 to early 1970s)",
-         "sameAs": "http://www.nchs.ucla.edu/history-standards/us-history-content-standards/united-states-era-9"
+         "sameAs": "https://phi.history.ucla.edu/nchs/united-states-history-content-standards/united-states-era-9/"
       },
       {
          "@type": "Thing",
          "disambiguatingDescription": "Subject",
+         "identifier": "labor-history",
          "name": "Labor History"
       },
       {
          "@type": "Thing",
          "disambiguatingDescription": "Subject",
+         "identifier": "women",
          "name": "Women"
       },
       {
          "@type": "Thing",
          "disambiguatingDescription": "Subject",
+         "identifier": "migration",
          "name": "Migration"
       }
    ],
@@ -72,6 +78,7 @@
             "@type": "Organization",
             "name": "University of Miami Libraries"
          },
+         "identifier": "gabriella-williams",
          "name": "Gabriella Williams"
       },
       {
@@ -80,6 +87,7 @@
             "@type": "Organization",
             "name": "Duke University Libraries"
          },
+         "identifier": "leah-tams",
          "name": "Leah Tams"
       },
       {
@@ -88,6 +96,7 @@
             "@type": "Organization",
             "name": "Duke University Libraries"
          },
+         "identifier": "joshua-larkin-rowley",
          "name": "Joshua Larkin Rowley"
       }
    ],
@@ -102,6 +111,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.RH.6-8.7",
+         "targetDescription": "Grades 6\u20138: combine information from charts, photographs, maps and other visuals with what print and digital texts say.",
          "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
          "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
       },
@@ -109,13 +120,17 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
-         "targetName": "CCSS.ELA-Literacy.RH.6-8.7",
-         "targetUrl": "ccss:ELA-Literacy/RH/6-8/7/"
+         "identifier": "CCSS.ELA-Literacy.RH.9-10.7",
+         "targetDescription": "Grades 9\u201310: combine quantitative or technical analysis, such as charts and research data, with qualitative analysis of a text.",
+         "targetName": "CCSS.ELA-Literacy.RH.9-10.7",
+         "targetUrl": "ccss:ELA-Literacy/RH/9-10/7/"
       },
       {
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.RH.6-8.9",
+         "targetDescription": "Grades 6\u20138: analyze how a primary and a secondary source on the same topic relate to each other.",
          "targetName": "CCSS.ELA-Literacy.RH.6-8.9",
          "targetUrl": "ccss:ELA-Literacy/RH/6-8/9/"
       },
@@ -123,6 +138,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.RH.9-10.9",
+         "targetDescription": "Grades 9\u201310: compare how several primary and secondary sources treat the same topic.",
          "targetName": "CCSS.ELA-Literacy.RH.9-10.9",
          "targetUrl": "ccss:ELA-Literacy/RH/9-10/9/"
       },
@@ -130,6 +147,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.RH.11-12.7",
+         "targetDescription": "Grades 11\u201312: combine and evaluate sources in different formats and media to answer a question or solve a problem.",
          "targetName": "CCSS.ELA-Literacy.RH.11-12.7",
          "targetUrl": "ccss:ELA-Literacy/RH/11-12/7/"
       },
@@ -137,6 +156,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.RH.11-12.9",
+         "targetDescription": "Grades 11\u201312: bring primary and secondary sources together into a coherent account of an idea or event, noting where they disagree.",
          "targetName": "CCSS.ELA-Literacy.RH.11-12.9",
          "targetUrl": "ccss:ELA-Literacy/RH/11-12/9/"
       },
@@ -144,6 +165,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.CCRA.R.7",
+         "targetDescription": "All grades: combine and evaluate content presented in different media and formats, including visual and numerical information as well as words.",
          "targetName": "CCSS.ELA-Literacy.CCRA.R.7",
          "targetUrl": "ccss:ELA-Literacy/CCRA/R/7/"
       },
@@ -151,6 +174,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.CCRA.W.8",
+         "targetDescription": "All grades: gather information from several print and digital sources, judge each source's credibility and accuracy, and use it without plagiarizing.",
          "targetName": "CCSS.ELA-Literacy.CCRA.W.8",
          "targetUrl": "ccss:ELA-Literacy/CCRA/W/8/"
       },
@@ -158,6 +183,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.WHST.6-8.8",
+         "targetDescription": "Grades 6\u20138: gather information from several print and digital sources, judge each one's credibility, and quote or paraphrase it with citations.",
          "targetName": "CCSS.ELA-Literacy.WHST.6-8.8",
          "targetUrl": "ccss:ELA-Literacy/WHST/6-8/8/"
       },
@@ -165,6 +192,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.WHST.9-10.8",
+         "targetDescription": "Grades 9\u201310: research with advanced searches across print and digital sources, judge each one's usefulness, and use it with citations.",
          "targetName": "CCSS.ELA-Literacy.WHST.9-10.8",
          "targetUrl": "ccss:ELA-Literacy/WHST/9-10/8/"
       },
@@ -172,6 +201,8 @@
          "@type": "AlignmentObject",
          "alignmentType": "requires",
          "educationalFramework": "Common Core State Standards",
+         "identifier": "CCSS.ELA-Literacy.WHST.11-12.8",
+         "targetDescription": "Grades 11\u201312: research with advanced searches, weigh each source's strengths and limits for the task, and use it with citations.",
          "targetName": "CCSS.ELA-Literacy.WHST.11-12.8",
          "targetUrl": "ccss:ELA-Literacy/WHST/11-12/8/"
       }
@@ -357,6 +388,12 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1920",
                "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
@@ -469,12 +506,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -521,6 +552,18 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1921",
                "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
@@ -627,18 +670,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
             }
          ],
          "mainEntity": [
@@ -685,6 +716,24 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
+               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1922",
                "name": "\"A World of Neighbors\" 1946 brochure",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
@@ -785,24 +834,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
-               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
             }
          ],
          "mainEntity": [
@@ -849,6 +880,30 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
+               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
+               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1923",
                "name": "1967 Pan Am stewardess brochure",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
@@ -943,30 +998,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
-               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
-               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -1013,6 +1044,36 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
+               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
+               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
+               "name": "\"A World of Neighbors\" 1946 brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1924",
                "name": "\"Show this page to your husband\" 1969 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_rep.jpg",
@@ -1101,36 +1162,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
-               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
-               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
-               "name": "\"A World of Neighbors\" 1946 brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
             }
          ],
          "mainEntity": [
@@ -1177,6 +1208,42 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
+               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
+               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
+               "name": "\"A World of Neighbors\" 1946 brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
+               "name": "1967 Pan Am stewardess brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1925",
                "name": "1971 Pan Am stewardess advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_rep.jpg",
@@ -1259,42 +1326,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
-               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
-               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
-               "name": "\"A World of Neighbors\" 1946 brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
-               "name": "1967 Pan Am stewardess brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -1341,6 +1372,48 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
+               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
+               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
+               "name": "\"A World of Neighbors\" 1946 brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
+               "name": "1967 Pan Am stewardess brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1924",
+               "name": "\"Show this page to your husband\" 1969 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_sm.jpg"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1926",
                "name": "\"An Open Letter to the American People\" 1974 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_70f87e851b9064971c9c2a04e98546ac_rep.jpg",
@@ -1417,48 +1490,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
-               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
-               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
-               "name": "\"A World of Neighbors\" 1946 brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
-               "name": "1967 Pan Am stewardess brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1924",
-               "name": "\"Show this page to your husband\" 1969 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -1505,6 +1536,54 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
+               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
+               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
+               "name": "\"A World of Neighbors\" 1946 brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
+               "name": "1967 Pan Am stewardess brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1924",
+               "name": "\"Show this page to your husband\" 1969 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1925",
+               "name": "1971 Pan Am stewardess advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_sm.jpg"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1927",
                "name": "\"Moscow and back\" 1966 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_71bb99087e5d68942eacd2fe8aae6e3a_rep.jpg",
@@ -1575,54 +1654,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
-               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
-               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
-               "name": "\"A World of Neighbors\" 1946 brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
-               "name": "1967 Pan Am stewardess brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1924",
-               "name": "\"Show this page to your husband\" 1969 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1925",
-               "name": "1971 Pan Am stewardess advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -1669,6 +1700,60 @@
          },
          "isRelatedTo": [
             {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
+               "name": "\"Lifeline to Berlin\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
+               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
+               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
+               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
+               "name": "\"A World of Neighbors\" 1946 brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
+               "name": "1967 Pan Am stewardess brochure",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1924",
+               "name": "\"Show this page to your husband\" 1969 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1925",
+               "name": "1971 Pan Am stewardess advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1926",
+               "name": "\"An Open Letter to the American People\" 1974 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_70f87e851b9064971c9c2a04e98546ac_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_70f87e851b9064971c9c2a04e98546ac_sm.jpg"
+            },
+            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1928",
                "name": "\"First Scheduled Service to Moscow\" 1968 booklet",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_c09d16e1f09c251f912fb53dad5630d2_rep.jpg",
@@ -1733,60 +1818,6 @@
                "name": "Pan Am *Sales Clipper* 18, no. 2",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1918",
-               "name": "\"Lifeline to Berlin\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1919",
-               "name": "\"Pan Am's Lifeline to West Berlin\" and \"Berlin - Island of Democracy in a Sea of Communism\"",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_049eff122d7bdd92b693d74aefb40979.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1920",
-               "name": "Photographs of Cuban refugees arriving in Miami via Pan Am, 1965",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_8c01a41c17c0e22c06a668b543c8ae17_crop.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1921",
-               "name": "\"The future of the people will be up to the people\" 1942 Advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_4a1cc8ba76ac832ddcf68a50c56c3cd5_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1922",
-               "name": "\"A World of Neighbors\" 1946 brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_rep.png",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_7a4da9dfdb661a5d12e99ccc6269ab11_sm.png"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1923",
-               "name": "1967 Pan Am stewardess brochure",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_24f3c464b9d5ea35800f128ffd1cbdb7_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1924",
-               "name": "\"Show this page to your husband\" 1969 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_73c31cc46d30c32cb5c4ca51b3ab3f94_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1925",
-               "name": "1971 Pan Am stewardess advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_42390111ff34a2276976662db15764a4_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1926",
-               "name": "\"An Open Letter to the American People\" 1974 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_70f87e851b9064971c9c2a04e98546ac_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_70f87e851b9064971c9c2a04e98546ac_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -1833,66 +1864,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1929",
-               "name": "New York to Moscow 1988 bronze sculpture",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_ecd12a7d26f515c9fd6f6a5b7546b968_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_ecd12a7d26f515c9fd6f6a5b7546b968_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1930",
-               "name": "\"After a year of inflation...\" 1973 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1931",
-               "name": "\"Beauty & the Beast\" 1969 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
-               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
-               "name": "Clipper Class 1980s in-flight menu",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
-               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
-               "name": "February 1986 *Quipper* newsletter",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -1951,6 +1922,66 @@
                "name": "\"Moscow and back\" 1966 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_71bb99087e5d68942eacd2fe8aae6e3a_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_71bb99087e5d68942eacd2fe8aae6e3a_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1929",
+               "name": "New York to Moscow 1988 bronze sculpture",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_ecd12a7d26f515c9fd6f6a5b7546b968_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_ecd12a7d26f515c9fd6f6a5b7546b968_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1930",
+               "name": "\"After a year of inflation...\" 1973 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1931",
+               "name": "\"Beauty & the Beast\" 1969 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
+               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
+               "name": "Clipper Class 1980s in-flight menu",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
+               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
+               "name": "February 1986 *Quipper* newsletter",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -1997,60 +2028,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1930",
-               "name": "\"After a year of inflation...\" 1973 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1931",
-               "name": "\"Beauty & the Beast\" 1969 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
-               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
-               "name": "Clipper Class 1980s in-flight menu",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
-               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
-               "name": "February 1986 *Quipper* newsletter",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -2115,6 +2092,60 @@
                "name": "\"First Scheduled Service to Moscow\" 1968 booklet",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_c09d16e1f09c251f912fb53dad5630d2_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_c09d16e1f09c251f912fb53dad5630d2_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1930",
+               "name": "\"After a year of inflation...\" 1973 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1931",
+               "name": "\"Beauty & the Beast\" 1969 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
+               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
+               "name": "Clipper Class 1980s in-flight menu",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
+               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
+               "name": "February 1986 *Quipper* newsletter",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -2161,54 +2192,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1931",
-               "name": "\"Beauty & the Beast\" 1969 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
-               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
-               "name": "Clipper Class 1980s in-flight menu",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
-               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
-               "name": "February 1986 *Quipper* newsletter",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -2279,6 +2262,54 @@
                "name": "New York to Moscow 1988 bronze sculpture",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_ecd12a7d26f515c9fd6f6a5b7546b968_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_ecd12a7d26f515c9fd6f6a5b7546b968_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1931",
+               "name": "\"Beauty & the Beast\" 1969 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
+               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
+               "name": "Clipper Class 1980s in-flight menu",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
+               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
+               "name": "February 1986 *Quipper* newsletter",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -2325,48 +2356,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
-               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
-               "name": "Clipper Class 1980s in-flight menu",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
-               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
-               "name": "February 1986 *Quipper* newsletter",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -2443,6 +2432,48 @@
                "name": "\"After a year of inflation...\" 1973 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_f94a0380b2449185b46b688966b82da1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1932",
+               "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
+               "name": "Clipper Class 1980s in-flight menu",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
+               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
+               "name": "February 1986 *Quipper* newsletter",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -2489,42 +2520,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
-               "name": "Clipper Class 1980s in-flight menu",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
-               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
-               "name": "February 1986 *Quipper* newsletter",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -2607,6 +2602,42 @@
                "name": "\"Beauty & the Beast\" 1969 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_18a76762537c3b10403be3bd7e2825c0_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1933",
+               "name": "Clipper Class 1980s in-flight menu",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
+               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
+               "name": "February 1986 *Quipper* newsletter",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -2653,36 +2684,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
-               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
-               "name": "February 1986 *Quipper* newsletter",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -2771,6 +2772,36 @@
                "name": "\"Faster than you can say 'Panamac'\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b0cc58e06f5a9e033cd90c0deefc7cd1_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1934",
+               "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
+               "name": "February 1986 *Quipper* newsletter",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -2817,30 +2848,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
-               "name": "February 1986 *Quipper* newsletter",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -2935,6 +2942,30 @@
                "name": "Clipper Class 1980s in-flight menu",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_b5c59972e74dfd831b648aa59d218777_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1935",
+               "name": "February 1986 *Quipper* newsletter",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -2981,24 +3012,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
-               "name": "*Pan American World Airways Teacher*",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -3099,6 +3112,24 @@
                "name": "\"Theatre-in-the-Air to California\" 1966 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_6bbf393733162caa0a6171caab062b78_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1936",
+               "name": "*Pan American World Airways Teacher*",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -3145,18 +3176,6 @@
          },
          "isRelatedTo": [
             {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
-               "name": "Pan American World Jet Flight Game",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
-            },
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
-            {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_085d7190211f6f6d61a14280ace1a29f_rep.jpg",
@@ -3263,6 +3282,18 @@
                "name": "February 1986 *Quipper* newsletter",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_780796cb197f3d2faa42133ced186d76_full.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1937",
+               "name": "Pan American World Jet Flight Game",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_e64a38aa657ba954921d6f1de6532c11_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -3308,12 +3339,6 @@
             "name": "Shrinking the World: Pan American Airways in the Postwar Era"
          },
          "isRelatedTo": [
-            {
-               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
-               "name": "Pan Am *Sales Clipper* 18, no. 2",
-               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
-               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
-            },
             {
                "@id": "https://api.dp.la/primary-source-sets/sources/1918",
                "name": "\"Lifeline to Berlin\" 1964 advertisement",
@@ -3427,6 +3452,12 @@
                "name": "*Pan American World Airways Teacher*",
                "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_rep.jpg",
                "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_58fcee2d4b18ef0b60f989c0076c9842_sm.jpg"
+            },
+            {
+               "@id": "https://api.dp.la/primary-source-sets/sources/1938",
+               "name": "Pan Am *Sales Clipper* 18, no. 2",
+               "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_rep.jpg",
+               "thumbnailUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_sm.jpg"
             }
          ],
          "mainEntity": [
@@ -3631,6 +3662,7 @@
                   "@type": "Organization",
                   "name": "University of Miami Libraries"
                },
+               "identifier": "gabriella-williams",
                "name": "Gabriella Williams"
             },
             {
@@ -3639,6 +3671,7 @@
                   "@type": "Organization",
                   "name": "Duke University Libraries"
                },
+               "identifier": "leah-tams",
                "name": "Leah Tams"
             },
             {
@@ -3647,6 +3680,7 @@
                   "@type": "Organization",
                   "name": "Duke University Libraries"
                },
+               "identifier": "joshua-larkin-rowley",
                "name": "Joshua Larkin Rowley"
             }
          ],
