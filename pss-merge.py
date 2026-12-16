@@ -58,6 +58,13 @@ def related_sets(base_path):
     return related
 
 
+def to_api_url(url):
+    return url.replace(
+        "https://dp.la/primary-source-sets/sources/",
+        "https://api.dp.la/primary-source-sets/sources/",
+    )
+
+
 related = related_sets(base_path)
 
 for dirs in os.listdir(base_path):
@@ -89,11 +96,13 @@ for dirs in os.listdir(base_path):
         item_j.pop("@context", None)
         s.update(item_j)
 
-        s_str = json.dumps(s).replace(
-            "https://dp.la/primary-source-sets/sources/",
-            "https://api.dp.la/primary-source-sets/sources/",
-        )
-        s = json.loads(s_str)
+        # The API looks a source up by its @id in api.dp.la form. Siblings'
+        # @ids in isRelatedTo are rewritten too, only to keep the API's output
+        # as it was. The text is left alone: a link there to another source is
+        # for readers, and must stay on dp.la.
+        s["@id"] = to_api_url(s["@id"])
+        for sibling in s.get("isRelatedTo", []):
+            sibling["@id"] = to_api_url(sibling["@id"])
 
         replacement_items.append(s)
         item_f.close
