@@ -154,20 +154,25 @@ curl -XPUT http://[ES_NODE]:9200/[INDEX] -H "Content-Type: application/json" -d 
                         "type": "keyword"
                     }
                 }
+            },
+            "repImageDplaItemId":
+            {
+                "type": "keyword"
             }
         }
     }
 }'
 ```
 
-`hasPart.dplaItemId` is declared so that it is an exact-match `keyword` rather than whatever
-Elasticsearch would infer from the first value it sees. The same mapping can be added to an
-existing index without rebuilding it, and should be before the first set carrying the field is
-published there:
+`hasPart.dplaItemId` and `repImageDplaItemId` are declared so that they are exact-match
+`keyword`s rather than whatever Elasticsearch would infer from the first value it sees. The same
+mappings can be added to an existing index without rebuilding it, and should be before the first
+set carrying the field is published there:
 
 ```
 curl -XPUT http://[ES_NODE]:9200/[INDEX]/_mapping -H "Content-Type: application/json" -d '
-{"properties": {"hasPart": {"properties": {"dplaItemId": {"type": "keyword"}}}}}'
+{"properties": {"hasPart": {"properties": {"dplaItemId": {"type": "keyword"}}},
+                "repImageDplaItemId": {"type": "keyword"}}}'
 ```
 
 Index updated documents from the ./sets/ directory (updated+[set name].json)
@@ -312,6 +317,24 @@ set's `hasPart`, so the merged document carries `hasPart[].dplaItemId` for every
 
 The citation text still names the item's URL. That is editorial prose for readers; `dplaItemId`
 is the value programs should use.
+
+## Which DPLA item a set's hero image is
+
+A set's hero image, `repImageUrl` and `thumbnailUrl` in `set.json`, is a picture of a DPLA item,
+and `repImageDplaItemId` names that item, in the same form as a source's `dplaItemId`:
+
+```json
+"repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_hero_rep.jpg",
+"repImageDplaItemId": "1c549571e42e1f4202a950a3abea8d22",
+```
+
+The hero is usually cropped from one of the set's own sources, so its item is that source's. A
+set with no hero image leaves the field out.
+
+`pss-merge.py` stops on a value that is not a 32-character hex ID (and on a source's
+`dplaItemId` that is a string of any other form, while `""` and `null` keep the meanings above).
+It adds the field's term, `https://dp.la/terms/repImageDplaItemId`, to every merged document's
+`@context`, so `set.json` and the hub portal need not carry it.
 
 ## Vocabularies and shared values
 

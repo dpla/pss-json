@@ -9,6 +9,7 @@
 
 import json
 import os
+import re
 import sys
 
 base_path = sys.argv[1]
@@ -43,6 +44,8 @@ AUTHORS = load_vocabulary("authors.json", ("id", "name", "affiliation"))
 if SUBJECTS.keys() & PERIODS.keys():
     sys.exit(f"Subject and time-period ids overlap: {SUBJECTS.keys() & PERIODS.keys()}")
 DEFAULTS = read_json(os.path.join(REPO, "set-defaults.json"))
+# A DPLA item ID: the 32-character hex string at the end of its dp.la/item/ URL.
+HEX_ID = re.compile(r"[0-9a-f]{32}")
 
 
 def term(e, kind):
@@ -128,6 +131,13 @@ def expand_set(slug, s):
     typicalAgeRange "min-max", from its audience pair."""
     for field in ("about", "author", "educationalAlignment"):
         expand(s, field, f"{slug}/set.json")
+    if "repImageDplaItemId" in s:
+        hero = s["repImageDplaItemId"]
+        if not (isinstance(hero, str) and HEX_ID.fullmatch(hero)):
+            sys.exit(
+                f"{slug}/set.json: repImageDplaItemId {hero!r} is not a DPLA item ID"
+            )
+    s["@context"]["repImageDplaItemId"] = "https://dp.la/terms/repImageDplaItemId"
     for key, value in DEFAULTS.items():
         s.setdefault(key, value)
     audience = s.pop("audience")
@@ -202,8 +212,14 @@ for pss_set, j in sets.items():
         a for a in j["hasPart"] if a.get("disambiguatingDescription") == "source"
     ]
     for s in sources:
-        item_j = read_json(f"{pss_dir}/items/{s['@id'].split('/')[-1]}.json")
+        path = f"{pss_dir}/items/{s['@id'].split('/')[-1]}.json"
+        item_j = read_json(path)
         item_j.pop("@context", None)
+        # "" (not yet recorded) and null (no DPLA item) are allowed; any other
+        # value must be an item ID.
+        item_id = item_j.get("dplaItemId")
+        if item_id and not (isinstance(item_id, str) and HEX_ID.fullmatch(item_id)):
+            sys.exit(f"{path}: dplaItemId {item_id!r} is not a DPLA item ID")
         s.update(item_j)
 
     # A source's isRelatedTo is the other sources in its set, in the set's
