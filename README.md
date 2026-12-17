@@ -171,9 +171,14 @@ set carrying the field is published there:
 
 ```
 curl -XPUT http://[ES_NODE]:9200/[INDEX]/_mapping -H "Content-Type: application/json" -d '
-{"properties": {"hasPart": {"properties": {"dplaItemId": {"type": "keyword"}}},
-                "repImageDplaItemId": {"type": "keyword"}}}'
+{"properties": {"hasPart": {"properties": {"dplaItemId": {"type": "keyword"}}}}}'
+curl -XPUT http://[ES_NODE]:9200/[INDEX]/_mapping -H "Content-Type: application/json" -d '
+{"properties": {"repImageDplaItemId": {"type": "keyword"}}}'
 ```
+
+Send each separately: one field already mapped with another type (as when a set carrying it was
+published first) makes Elasticsearch refuse the whole request, and that field can then only be
+fixed by rebuilding the index (below) with the mapping above.
 
 Index updated documents from the ./sets/ directory (updated+[set name].json)
 
@@ -304,6 +309,8 @@ item the source was made from, the 32-character hex string at the end of its `dp
 | `""` | Not yet recorded. |
 | `null` | Checked, and there is no DPLA item for this source. |
 
+An ID is exactly 32 lowercase hexadecimal characters. `pss-merge.py` stops on any other value.
+
 It holds the ID and nothing taken from the item. Partner, contributor, rights and the link to
 the partner's site are read from the item record when they are needed, so they cannot go stale
 here when a hub re-harvests.
@@ -321,7 +328,7 @@ is the value programs should use.
 ## Which DPLA item a set's hero image is
 
 A set's hero image, `repImageUrl` and `thumbnailUrl` in `set.json`, is a picture of a DPLA item,
-and `repImageDplaItemId` names that item, in the same form as a source's `dplaItemId`:
+and `repImageDplaItemId` names that item:
 
 ```json
 "repImageUrl": "https://d2jf00asb0fe6y.cloudfront.net/aviation_1c549571e42e1f4202a950a3abea8d22_hero_rep.jpg",
@@ -329,12 +336,13 @@ and `repImageDplaItemId` names that item, in the same form as a source's `dplaIt
 ```
 
 The hero is usually cropped from one of the set's own sources, so its item is that source's. A
-set with no hero image leaves the field out.
+set leaves the field out when it has no hero image, or when its hero shows nothing in DPLA (as
+when it was cut from a source whose `dplaItemId` is `null`). The hub portal will not publish
+such a set.
 
-`pss-merge.py` stops on a value that is not a 32-character hex ID (and on a source's
-`dplaItemId` that is a string of any other form, while `""` and `null` keep the meanings above).
-It adds the field's term, `https://dp.la/terms/repImageDplaItemId`, to every merged document's
-`@context`, so `set.json` and the hub portal need not carry it.
+The ID takes the same form: exactly 32 lowercase hexadecimal characters. `pss-merge.py` stops
+on any other value, and adds the field's term, `https://dp.la/terms/repImageDplaItemId`, to
+every merged document's `@context`, so `set.json` and the hub portal need not carry it.
 
 ## Vocabularies and shared values
 

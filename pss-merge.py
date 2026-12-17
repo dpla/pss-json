@@ -48,6 +48,10 @@ DEFAULTS = read_json(os.path.join(REPO, "set-defaults.json"))
 HEX_ID = re.compile(r"[0-9a-f]{32}")
 
 
+def is_item_id(value):
+    return isinstance(value, str) and HEX_ID.fullmatch(value) is not None
+
+
 def term(e, kind):
     published = {"@type": "Thing", "disambiguatingDescription": kind, "name": e["name"]}
     if "sameAs" in e:
@@ -133,7 +137,7 @@ def expand_set(slug, s):
         expand(s, field, f"{slug}/set.json")
     if "repImageDplaItemId" in s:
         hero = s["repImageDplaItemId"]
-        if not (isinstance(hero, str) and HEX_ID.fullmatch(hero)):
+        if not is_item_id(hero):
             sys.exit(
                 f"{slug}/set.json: repImageDplaItemId {hero!r} is not a DPLA item ID"
             )
@@ -218,7 +222,7 @@ for pss_set, j in sets.items():
         # "" (not yet recorded) and null (no DPLA item) are allowed; any other
         # value must be an item ID.
         item_id = item_j.get("dplaItemId")
-        if item_id and not (isinstance(item_id, str) and HEX_ID.fullmatch(item_id)):
+        if item_id not in ("", None) and not is_item_id(item_id):
             sys.exit(f"{path}: dplaItemId {item_id!r} is not a DPLA item ID")
         s.update(item_j)
 
